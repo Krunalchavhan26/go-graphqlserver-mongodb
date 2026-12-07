@@ -1,0 +1,43 @@
+type Query {
+  users: [User!]!
+  user(id: ID!): User
+  products: [Product!]!
+  categories: [Category!]!
+  orders: [Order!]!
+}
+
+type Mutation {
+  createUser(name: String!, email: String!): User!
+  createProduct(name: String!, price: Float!, categoryId: ID!, stock: Int!): Product!
+  createCategory(name: String!): Category!
+  createOrder(userId: ID!, productIds: [ID!]!): Order!
+}
+
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  orders: [Order!]!
+}
+
+type Product {
+  id: ID!
+  name: String!
+  price: Float!
+  category: Category!
+  stock: Int!
+}
+
+type Category {
+  id: ID!
+  name: String!
+  products: [Product!]!
+}
+
+type Order {
+  id: ID!
+  user: User!
+  products: [Product!]!
+  total: Float!
+  status: String!
+}
