@@ -1,0 +1,54 @@
+schema:
+  - internal/graph/schema.graphql
+
+exec:
+  layout: follow-schema
+  dir: internal/graph/generated
+  package: generated
+  filename_template: "{name}.generated.go"
+  worker_limit: 1000
+
+model:
+  filename: internal/graph/model/models_gen.go
+  package: model
+
+resolver:
+  layout: follow-schema
+  dir: internal/graph
+  package: graph
+  filename_template: "{name}.resolvers.go"
+models:
+  DateTime:
+    model:
+      - github.com/99designs/gqlgen/graphql.Time
+
+  # Domain types: gqlgen uses these structs instead of generating its own
+  User:
+    model:
+      - github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/users.User
+  Category:
+    model:
+      - github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/categories.Category
+  Product:
+    model:
+      - github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/products.Product
+  Order:
+    model:
+      - github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/orders.Order
+  OrderStatus:
+    model:
+      - github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/orders.Status
+
+  # Update inputs: same shape as the repository inputs
+  UpdateUserInput:
+    model:
+      - github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/users.UpdateUserInput
+  UpdateCategoryInput:
+    model:
+      - github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/categories.UpdateCategoryInput
+  UpdateProductInput:
+    model:
+      - github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/products.UpdateProductInput
+  UpdateOrderInput:
+    model:
+      - github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/orders.UpdateOrderInput

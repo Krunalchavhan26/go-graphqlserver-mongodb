@@ -1,22 +1,73 @@
+# ============================================================
+# Scalars
+# Custom value types (mapped to Go types in gqlgen.yml)
+# ============================================================
+
+scalar DateTime
+
+# ============================================================
+# Queries
+# Read operations: fetch data, never change it
+# ============================================================
+
 type Query {
+  # Users
   users: [User!]!
-  user(id: ID!): User
+  user(id: ID!): User!
+
+  # Products
   products: [Product!]!
+  product(id: ID!): Product!
+  productsByCategory(categoryId: ID!): [Product!]!
+  productsByIds(ids: [ID!]!): [Product!]!
+
+  # Categories
   categories: [Category!]!
+  category(id: ID!): Category!
+
+  # Orders
   orders: [Order!]!
+  order(id: ID!): Order!
+  ordersByUser(userId: ID!): [Order!]!
 }
 
+# ============================================================
+# Mutations
+# Write operations: create, update, or delete data
+# ============================================================
+
 type Mutation {
+  # Users
   createUser(name: String!, email: String!): User!
+  updateUser(id: ID!, input: UpdateUserInput!): User!
+  deleteUser(id: ID!): Boolean!
+
+  # Products
   createProduct(name: String!, price: Float!, categoryId: ID!, stock: Int!): Product!
-  createCategory(name: String!): Category!
+  updateProduct(id: ID!, input: UpdateProductInput!): Product!
+  deleteProduct(id: ID!): Boolean!
+
+  # Categories
+  createCategory(name: String!, description: String!): Category!
+  updateCategory(id: ID!, input: UpdateCategoryInput!): Category!
+  deleteCategory(id: ID!): Boolean!
+
+  # Orders
   createOrder(userId: ID!, productIds: [ID!]!): Order!
+  updateOrder(id: ID!, input: UpdateOrderInput!): Order!
+  deleteOrder(id: ID!): Boolean!
 }
+
+# ============================================================
+# Types
+# The shape of the data returned to the client
+# ============================================================
 
 type User {
   id: ID!
   name: String!
   email: String!
+  createdAt: DateTime!
   orders: [Order!]!
 }
 
@@ -24,6 +75,7 @@ type Product {
   id: ID!
   name: String!
   price: Float!
+  categoryId: ID!
   category: Category!
   stock: Int!
 }
@@ -31,6 +83,7 @@ type Product {
 type Category {
   id: ID!
   name: String!
+  description: String!
   products: [Product!]!
 }
 
@@ -39,5 +92,45 @@ type Order {
   user: User!
   products: [Product!]!
   total: Float!
-  status: String!
+  status: OrderStatus!
+  createdAt: DateTime!
+}
+
+# ============================================================
+# Enums
+# A fixed set of allowed values; GraphQL rejects anything else
+# ============================================================
+
+enum OrderStatus {
+  PENDING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+# ============================================================
+# Inputs
+# Data sent by the client into mutations
+# (all fields optional: only provided fields get updated)
+# ============================================================
+
+input UpdateUserInput {
+  name: String
+  email: String
+}
+
+input UpdateCategoryInput {
+  name: String
+  description: String
+}
+
+input UpdateProductInput {
+  name: String
+  price: Float
+  categoryId: ID
+  stock: Int
+}
+
+input UpdateOrderInput {
+  status: OrderStatus
 }
