@@ -8,8 +8,9 @@ import (
 )
 
 type Config struct {
-	Mongodb_Url string
-	Env         string
+	Mongodb_Url   string
+	Env           string
+	Database_Name string
 }
 
 func LoadConfig() *Config {
@@ -27,9 +28,15 @@ func LoadConfig() *Config {
 		panic("MONGODB_URL is required")
 	}
 
+	databaseName := os.Getenv("DATABASE_NAME")
+	if databaseName == "" {
+		panic("DATABASE_NAME is required")
+	}
+
 	return &Config{
-		Mongodb_Url: mongodbUrl,
-		Env:         env,
+		Mongodb_Url:   mongodbUrl,
+		Env:           env,
+		Database_Name: databaseName,
 	}
 
 }
