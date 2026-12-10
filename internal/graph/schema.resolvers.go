@@ -7,7 +7,7 @@ package graph
 
 import (
 	"context"
-	"fmt"
+	"log"
 
 	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/categories"
 	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/graph/generated"
@@ -18,142 +18,306 @@ import (
 
 // Products is the resolver for the products field.
 func (r *categoryResolver) Products(ctx context.Context, obj *categories.Category) ([]*products.Product, error) {
-	panic(fmt.Errorf("not implemented: Products - products"))
+	categoryProducts, err := r.ProductService.GetByCategoryID(ctx, obj.ID)
+	if err != nil {
+		log.Printf("Category.Products: %v", err)
+		return nil, err
+	}
+
+	return categoryProducts, nil
 }
 
 // CreateUser is the resolver for the createUser field.
 func (r *mutationResolver) CreateUser(ctx context.Context, name string, email string) (*users.User, error) {
-	panic(fmt.Errorf("not implemented: CreateUser - createUser"))
+	createdUser, err := r.UserService.Create(ctx, name, email)
+	if err != nil {
+		log.Printf("Mutation.CreateUser: %v", err)
+		return nil, err
+	}
+
+	return createdUser, nil
 }
 
 // UpdateUser is the resolver for the updateUser field.
 func (r *mutationResolver) UpdateUser(ctx context.Context, id string, input users.UpdateUserInput) (*users.User, error) {
-	panic(fmt.Errorf("not implemented: UpdateUser - updateUser"))
+	updatedUser, err := r.UserService.Update(ctx, id, &input)
+	if err != nil {
+		log.Printf("Mutation.UpdateUser: %v", err)
+		return nil, err
+	}
+
+	return updatedUser, nil
 }
 
 // DeleteUser is the resolver for the deleteUser field.
 func (r *mutationResolver) DeleteUser(ctx context.Context, id string) (bool, error) {
-	panic(fmt.Errorf("not implemented: DeleteUser - deleteUser"))
+	if err := r.UserService.Delete(ctx, id); err != nil {
+		log.Printf("Mutation.DeleteUser: %v", err)
+		return false, err
+	}
+
+	return true, nil
 }
 
 // CreateProduct is the resolver for the createProduct field.
 func (r *mutationResolver) CreateProduct(ctx context.Context, name string, price float64, categoryID string, stock int) (*products.Product, error) {
-	panic(fmt.Errorf("not implemented: CreateProduct - createProduct"))
+	createdProduct, err := r.ProductService.Create(ctx, name, price, categoryID, stock)
+	if err != nil {
+		log.Printf("Mutation.CreateProduct: %v", err)
+		return nil, err
+	}
+
+	return createdProduct, nil
 }
 
 // UpdateProduct is the resolver for the updateProduct field.
 func (r *mutationResolver) UpdateProduct(ctx context.Context, id string, input products.UpdateProductInput) (*products.Product, error) {
-	panic(fmt.Errorf("not implemented: UpdateProduct - updateProduct"))
+	updatedProduct, err := r.ProductService.Update(ctx, id, &input)
+	if err != nil {
+		log.Printf("Mutation.UpdateProduct: %v", err)
+		return nil, err
+	}
+
+	return updatedProduct, nil
 }
 
 // DeleteProduct is the resolver for the deleteProduct field.
 func (r *mutationResolver) DeleteProduct(ctx context.Context, id string) (bool, error) {
-	panic(fmt.Errorf("not implemented: DeleteProduct - deleteProduct"))
+	if err := r.ProductService.Delete(ctx, id); err != nil {
+		log.Printf("Mutation.DeleteProduct: %v", err)
+		return false, err
+	}
+
+	return true, nil
 }
 
 // CreateCategory is the resolver for the createCategory field.
 func (r *mutationResolver) CreateCategory(ctx context.Context, name string, description string) (*categories.Category, error) {
-	panic(fmt.Errorf("not implemented: CreateCategory - createCategory"))
+	createdCategory, err := r.CategoryService.Create(ctx, name, description)
+	if err != nil {
+		log.Printf("Mutation.CreateCategory: %v", err)
+		return nil, err
+	}
+
+	return createdCategory, nil
 }
 
 // UpdateCategory is the resolver for the updateCategory field.
 func (r *mutationResolver) UpdateCategory(ctx context.Context, id string, input categories.UpdateCategoryInput) (*categories.Category, error) {
-	panic(fmt.Errorf("not implemented: UpdateCategory - updateCategory"))
+	updatedCategory, err := r.CategoryService.Update(ctx, id, &input)
+	if err != nil {
+		log.Printf("Mutation.UpdateCategory: %v", err)
+		return nil, err
+	}
+
+	return updatedCategory, nil
 }
 
 // DeleteCategory is the resolver for the deleteCategory field.
 func (r *mutationResolver) DeleteCategory(ctx context.Context, id string) (bool, error) {
-	panic(fmt.Errorf("not implemented: DeleteCategory - deleteCategory"))
+	if err := r.CategoryService.Delete(ctx, id); err != nil {
+		log.Printf("Mutation.DeleteCategory: %v", err)
+		return false, err
+	}
+
+	return true, nil
 }
 
 // CreateOrder is the resolver for the createOrder field.
 func (r *mutationResolver) CreateOrder(ctx context.Context, userID string, productIds []string) (*orders.Order, error) {
-	panic(fmt.Errorf("not implemented: CreateOrder - createOrder"))
+	createdOrder, err := r.OrderService.Create(ctx, userID, productIds)
+	if err != nil {
+		log.Printf("Mutation.CreateOrder: %v", err)
+		return nil, err
+	}
+
+	return createdOrder, nil
 }
 
 // UpdateOrder is the resolver for the updateOrder field.
 func (r *mutationResolver) UpdateOrder(ctx context.Context, id string, input orders.UpdateOrderInput) (*orders.Order, error) {
-	panic(fmt.Errorf("not implemented: UpdateOrder - updateOrder"))
+	updatedOrder, err := r.OrderService.Update(ctx, id, &input)
+	if err != nil {
+		log.Printf("Mutation.UpdateOrder: %v", err)
+		return nil, err
+	}
+
+	return updatedOrder, nil
 }
 
 // DeleteOrder is the resolver for the deleteOrder field.
 func (r *mutationResolver) DeleteOrder(ctx context.Context, id string) (bool, error) {
-	panic(fmt.Errorf("not implemented: DeleteOrder - deleteOrder"))
+	if err := r.OrderService.Delete(ctx, id); err != nil {
+		log.Printf("Mutation.DeleteOrder: %v", err)
+		return false, err
+	}
+
+	return true, nil
 }
 
 // User is the resolver for the user field.
 func (r *orderResolver) User(ctx context.Context, obj *orders.Order) (*users.User, error) {
-	panic(fmt.Errorf("not implemented: User - user"))
+	orderUser, err := r.UserService.GetByID(ctx, obj.UserID)
+	if err != nil {
+		log.Printf("Order.User: %v", err)
+		return nil, err
+	}
+
+	return orderUser, nil
 }
 
 // Products is the resolver for the products field.
 func (r *orderResolver) Products(ctx context.Context, obj *orders.Order) ([]*products.Product, error) {
-	panic(fmt.Errorf("not implemented: Products - products"))
+	orderProducts, err := r.ProductService.GetByIDs(ctx, obj.ProductIDs)
+	if err != nil {
+		log.Printf("Order.Products: %v", err)
+		return nil, err
+	}
+
+	return orderProducts, nil
 }
 
 // Category is the resolver for the category field.
 func (r *productResolver) Category(ctx context.Context, obj *products.Product) (*categories.Category, error) {
-	panic(fmt.Errorf("not implemented: Category - category"))
+	productCategory, err := r.CategoryService.GetByID(ctx, obj.CategoryID)
+	if err != nil {
+		log.Printf("Product.Category: %v", err)
+		return nil, err
+	}
+
+	return productCategory, nil
 }
 
 // Users is the resolver for the users field.
 func (r *queryResolver) Users(ctx context.Context) ([]*users.User, error) {
-	panic(fmt.Errorf("not implemented: Users - users"))
+	allUsers, err := r.UserService.GetAll(ctx)
+	if err != nil {
+		log.Printf("Query.Users: %v", err)
+		return nil, err
+	}
+
+	return allUsers, nil
 }
 
 // User is the resolver for the user field.
 func (r *queryResolver) User(ctx context.Context, id string) (*users.User, error) {
-	panic(fmt.Errorf("not implemented: User - user"))
+	foundUser, err := r.UserService.GetByID(ctx, id)
+	if err != nil {
+		log.Printf("Query.User: %v", err)
+		return nil, err
+	}
+
+	return foundUser, nil
 }
 
 // Products is the resolver for the products field.
 func (r *queryResolver) Products(ctx context.Context) ([]*products.Product, error) {
-	panic(fmt.Errorf("not implemented: Products - products"))
+	allProducts, err := r.ProductService.GetAll(ctx)
+	if err != nil {
+		log.Printf("Query.Products: %v", err)
+		return nil, err
+	}
+
+	return allProducts, nil
 }
 
 // Product is the resolver for the product field.
 func (r *queryResolver) Product(ctx context.Context, id string) (*products.Product, error) {
-	panic(fmt.Errorf("not implemented: Product - product"))
+	foundProduct, err := r.ProductService.GetByID(ctx, id)
+	if err != nil {
+		log.Printf("Query.Product: %v", err)
+		return nil, err
+	}
+
+	return foundProduct, nil
 }
 
 // ProductsByCategory is the resolver for the productsByCategory field.
 func (r *queryResolver) ProductsByCategory(ctx context.Context, categoryID string) ([]*products.Product, error) {
-	panic(fmt.Errorf("not implemented: ProductsByCategory - productsByCategory"))
+	categoryProducts, err := r.ProductService.GetByCategoryID(ctx, categoryID)
+	if err != nil {
+		log.Printf("Query.ProductsByCategory: %v", err)
+		return nil, err
+	}
+
+	return categoryProducts, nil
 }
 
 // ProductsByIds is the resolver for the productsByIds field.
 func (r *queryResolver) ProductsByIds(ctx context.Context, ids []string) ([]*products.Product, error) {
-	panic(fmt.Errorf("not implemented: ProductsByIds - productsByIds"))
+	foundProducts, err := r.ProductService.GetByIDs(ctx, ids)
+	if err != nil {
+		log.Printf("Query.ProductsByIds: %v", err)
+		return nil, err
+	}
+
+	return foundProducts, nil
 }
 
 // Categories is the resolver for the categories field.
 func (r *queryResolver) Categories(ctx context.Context) ([]*categories.Category, error) {
-	panic(fmt.Errorf("not implemented: Categories - categories"))
+	allCategories, err := r.CategoryService.GetAll(ctx)
+	if err != nil {
+		log.Printf("Query.Categories: %v", err)
+		return nil, err
+	}
+
+	return allCategories, nil
 }
 
 // Category is the resolver for the category field.
 func (r *queryResolver) Category(ctx context.Context, id string) (*categories.Category, error) {
-	panic(fmt.Errorf("not implemented: Category - category"))
+	foundCategory, err := r.CategoryService.GetByID(ctx, id)
+	if err != nil {
+		log.Printf("Query.Category: %v", err)
+		return nil, err
+	}
+
+	return foundCategory, nil
 }
 
 // Orders is the resolver for the orders field.
 func (r *queryResolver) Orders(ctx context.Context) ([]*orders.Order, error) {
-	panic(fmt.Errorf("not implemented: Orders - orders"))
+	allOrders, err := r.OrderService.GetAll(ctx)
+	if err != nil {
+		log.Printf("Query.Orders: %v", err)
+		return nil, err
+	}
+
+	return allOrders, nil
 }
 
 // Order is the resolver for the order field.
 func (r *queryResolver) Order(ctx context.Context, id string) (*orders.Order, error) {
-	panic(fmt.Errorf("not implemented: Order - order"))
+	foundOrder, err := r.OrderService.GetByID(ctx, id)
+	if err != nil {
+		log.Printf("Query.Order: %v", err)
+		return nil, err
+	}
+
+	return foundOrder, nil
 }
 
 // OrdersByUser is the resolver for the ordersByUser field.
 func (r *queryResolver) OrdersByUser(ctx context.Context, userID string) ([]*orders.Order, error) {
-	panic(fmt.Errorf("not implemented: OrdersByUser - ordersByUser"))
+	userOrders, err := r.OrderService.GetByUserID(ctx, userID)
+	if err != nil {
+		log.Printf("Query.OrdersByUser: %v", err)
+		return nil, err
+	}
+
+	return userOrders, nil
 }
 
 // Orders is the resolver for the orders field.
 func (r *userResolver) Orders(ctx context.Context, obj *users.User) ([]*orders.Order, error) {
-	panic(fmt.Errorf("not implemented: Orders - orders"))
+	userOrders, err := r.OrderService.GetByUserID(ctx, obj.ID)
+	if err != nil {
+		log.Printf("User.Orders: %v", err)
+		return nil, err
+	}
+
+	return userOrders, nil
 }
 
 // Category returns generated.CategoryResolver implementation.
