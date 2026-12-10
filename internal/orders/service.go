@@ -25,6 +25,8 @@ type UserGetter interface {
 
 type ProductGetter interface {
 	GetByIDs(ctx context.Context, ids []string) ([]*products.Product, error)
+	DecrementStock(ctx context.Context, id string, qty int) error
+	IncrementStock(ctx context.Context, id string, qty int) error
 }
 
 type DefaultOrderService struct {
@@ -42,7 +44,8 @@ func NewOrderService(repo OrderRepository, userGetter UserGetter, productGetter 
 }
 
 // Create places an order. A product ID that appears more than once counts as
-// that quantity. Stock is checked but not decremented (see README, known limitations).
+// that quantity. Stock is removed for each product; if any step fails, the
+// stock already removed is put back.
 func (s *DefaultOrderService) Create(ctx context.Context, userID string, productIDs []string) (*Order, error) {
 	if len(productIDs) == 0 {
 		return nil, apperr.Invalid("an order needs at least one product")
@@ -78,6 +81,23 @@ func (s *DefaultOrderService) Create(ctx context.Context, userID string, product
 		total += product.Price * float64(qty)
 	}
 
+	// Remove stock one product at a time. Remember what was removed so it
+	// can be put back if a later product or the order insert fails.
+	decremented := make([]string, 0, len(unique))
+	restore := func() {
+		for _, id := range decremented {
+			_ = s.productGetter.IncrementStock(ctx, id, quantity[id])
+		}
+	}
+
+	for _, id := range unique {
+		if err := s.productGetter.DecrementStock(ctx, id, quantity[id]); err != nil {
+			restore()
+			return nil, err
+		}
+		decremented = append(decremented, id)
+	}
+
 	order, err := s.repo.Create(ctx, &Order{
 		UserID:     userID,
 		ProductIDs: productIDs,
@@ -85,6 +105,7 @@ func (s *DefaultOrderService) Create(ctx context.Context, userID string, product
 		Status:     StatusPending,
 	})
 	if err != nil {
+		restore()
 		return nil, err
 	}
 

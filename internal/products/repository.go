@@ -16,6 +16,7 @@ type ProductRepository interface {
 	GetAll(ctx context.Context) ([]*Product, error)
 	GetByCategoryID(ctx context.Context, id string) ([]*Product, error)
 	Update(ctx context.Context, id string, input *UpdateProductInput) (*Product, error)
+	AdjustStock(ctx context.Context, id string, delta int) error
 	Delete(ctx context.Context, id string) error
 }
 
@@ -145,6 +146,27 @@ func (r *MongoProductRepository) Update(ctx context.Context, id string, input *U
 	}
 
 	return updatedProduct, nil
+}
+
+// AdjustStock adds delta to the product's stock (negative delta removes stock).
+// When removing, the filter only matches if there is enough stock, so the
+// check and the update happen in one atomic step.
+func (r *MongoProductRepository) AdjustStock(ctx context.Context, id string, delta int) error {
+	filter := bson.M{"_id": id}
+	if delta < 0 {
+		filter["stock"] = bson.M{"$gte": -delta}
+	}
+
+	update := bson.M{"$inc": bson.M{"stock": delta}}
+
+	res, err := r.collection.UpdateOne(ctx, filter, update)
+	if err != nil {
+		return err
+	}
+	if res.MatchedCount == 0 {
+		return mongo.ErrNoDocuments
+	}
+	return nil
 }
 
 func (r *MongoProductRepository) Delete(ctx context.Context, id string) error {

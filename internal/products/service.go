@@ -2,10 +2,12 @@ package products
 
 import (
 	"context"
+	"errors"
 	"strings"
 
 	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/apperr"
 	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/categories"
+	"go.mongodb.org/mongo-driver/mongo"
 )
 
 type ProductService interface {
@@ -15,6 +17,8 @@ type ProductService interface {
 	GetAll(ctx context.Context) ([]*Product, error)
 	GetByCategoryID(ctx context.Context, id string) ([]*Product, error)
 	Update(ctx context.Context, id string, input *UpdateProductInput) (*Product, error)
+	DecrementStock(ctx context.Context, id string, qty int) error
+	IncrementStock(ctx context.Context, id string, qty int) error
 	Delete(ctx context.Context, id string) error
 }
 
@@ -148,6 +152,33 @@ func (s *DefaultProductService) Update(ctx context.Context, id string, input *Up
 	}
 
 	return product, nil
+}
+
+// DecrementStock removes qty from stock. It fails with ErrInsufficientStock
+// if the product doesn't have enough (or doesn't exist).
+func (s *DefaultProductService) DecrementStock(ctx context.Context, id string, qty int) error {
+	if qty <= 0 {
+		return apperr.Invalid("quantity must be greater than 0")
+	}
+
+	err := s.repo.AdjustStock(ctx, id, -qty)
+	if errors.Is(err, mongo.ErrNoDocuments) {
+		return apperr.ErrInsufficientStock
+	}
+	return err
+}
+
+// IncrementStock puts qty back into stock.
+func (s *DefaultProductService) IncrementStock(ctx context.Context, id string, qty int) error {
+	if qty <= 0 {
+		return apperr.Invalid("quantity must be greater than 0")
+	}
+
+	err := s.repo.AdjustStock(ctx, id, qty)
+	if err != nil {
+		return apperr.NotFound(err)
+	}
+	return nil
 }
 
 func (s *DefaultProductService) Delete(ctx context.Context, id string) error {

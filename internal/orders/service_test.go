@@ -31,6 +31,22 @@ func (f fakeProducts) GetByIDs(ctx context.Context, ids []string) ([]*products.P
 	return out, nil
 }
 
+func (f fakeProducts) DecrementStock(ctx context.Context, id string, qty int) error {
+	p, ok := f.items[id]
+	if !ok || p.Stock < qty {
+		return apperr.ErrInsufficientStock
+	}
+	p.Stock -= qty
+	return nil
+}
+
+func (f fakeProducts) IncrementStock(ctx context.Context, id string, qty int) error {
+	if p, ok := f.items[id]; ok {
+		p.Stock += qty
+	}
+	return nil
+}
+
 type fakeRepo struct{ OrderRepository }
 
 func (fakeRepo) Create(ctx context.Context, o *Order) (*Order, error) { return o, nil }
