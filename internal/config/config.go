@@ -11,6 +11,7 @@ type Config struct {
 	Mongodb_Url   string
 	Env           string
 	Database_Name string
+	Port          string
 }
 
 func LoadConfig() *Config {
@@ -33,10 +34,16 @@ func LoadConfig() *Config {
 		panic("DATABASE_NAME is required")
 	}
 
+	port := os.Getenv("PORT")
+	if port == "" {
+		panic("PORT is required")
+	}
+
 	return &Config{
 		Mongodb_Url:   mongodbUrl,
 		Env:           env,
 		Database_Name: databaseName,
+		Port:          port,
 	}
 
 }
