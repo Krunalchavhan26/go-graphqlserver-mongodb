@@ -2,7 +2,6 @@ package products
 
 import (
 	"context"
-	"log"
 	"strings"
 
 	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/apperr"
@@ -59,7 +58,6 @@ func (s *DefaultProductService) Create(ctx context.Context, name string, price f
 		Stock:      stock,
 	})
 	if err != nil {
-		log.Printf("product.service.create: %v", err)
 		return nil, err
 	}
 
@@ -69,7 +67,6 @@ func (s *DefaultProductService) Create(ctx context.Context, name string, price f
 func (s *DefaultProductService) GetByID(ctx context.Context, id string) (*Product, error) {
 	product, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		log.Printf("product.service.getbyid: %v", err)
 		return nil, apperr.NotFound(err)
 	}
 	if product == nil {
@@ -88,7 +85,6 @@ func (s *DefaultProductService) GetByIDs(ctx context.Context, ids []string) ([]*
 
 	products, err := s.repo.GetByIDs(ctx, ids)
 	if err != nil {
-		log.Printf("product.service.getbyids: %v", err)
 		return nil, err
 	}
 	if products == nil {
@@ -101,7 +97,6 @@ func (s *DefaultProductService) GetByIDs(ctx context.Context, ids []string) ([]*
 func (s *DefaultProductService) GetAll(ctx context.Context) ([]*Product, error) {
 	products, err := s.repo.GetAll(ctx)
 	if err != nil {
-		log.Printf("product.service.getall: %v", err)
 		return nil, err
 	}
 	if products == nil {
@@ -114,7 +109,6 @@ func (s *DefaultProductService) GetAll(ctx context.Context) ([]*Product, error) 
 func (s *DefaultProductService) GetByCategoryID(ctx context.Context, id string) ([]*Product, error) {
 	products, err := s.repo.GetByCategoryID(ctx, id)
 	if err != nil {
-		log.Printf("product.service.getbycategoryid: %v", err)
 		return nil, err
 	}
 	if products == nil {
@@ -150,7 +144,6 @@ func (s *DefaultProductService) Update(ctx context.Context, id string, input *Up
 
 	product, err := s.repo.Update(ctx, id, input)
 	if err != nil {
-		log.Printf("product.service.update: %v", err)
 		return nil, apperr.NotFound(err)
 	}
 
@@ -160,7 +153,6 @@ func (s *DefaultProductService) Update(ctx context.Context, id string, input *Up
 func (s *DefaultProductService) Delete(ctx context.Context, id string) error {
 	err := s.repo.Delete(ctx, id)
 	if err != nil {
-		log.Printf("product.service.delete: %v", err)
 		return apperr.NotFound(err)
 	}
 

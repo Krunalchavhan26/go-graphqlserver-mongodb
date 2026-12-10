@@ -2,7 +2,6 @@ package orders
 
 import (
 	"context"
-	"log"
 	"time"
 
 	"go.mongodb.org/mongo-driver/bson"
@@ -41,7 +40,6 @@ func (r *MongoOrderRepository) Create(ctx context.Context, order *Order) (*Order
 	_, err := r.collection.InsertOne(ctx, order)
 
 	if err != nil {
-		log.Printf("order.create: %v", err)
 		return nil, err
 	}
 	return order, nil
@@ -53,7 +51,6 @@ func (r *MongoOrderRepository) GetByID(ctx context.Context, id string) (*Order, 
 	var order *Order
 	err := r.collection.FindOne(ctx, filter).Decode(&order)
 	if err != nil {
-		log.Printf("order.getbyid: %v", err)
 		return nil, err
 	}
 	return order, nil
@@ -65,13 +62,11 @@ func (r *MongoOrderRepository) GetAll(ctx context.Context) ([]*Order, error) {
 
 	cur, err := r.collection.Find(ctx, bson.M{}, opts)
 	if err != nil {
-		log.Printf("order.getall: %v", err)
 		return nil, err
 	}
 
 	var orders []*Order
 	if err := cur.All(ctx, &orders); err != nil {
-		log.Printf("order.getall.cur: %v", err)
 		return nil, err
 	}
 
@@ -86,13 +81,11 @@ func (r *MongoOrderRepository) GetByUserID(ctx context.Context, id string) ([]*O
 
 	cur, err := r.collection.Find(ctx, filter, opts)
 	if err != nil {
-		log.Printf("order.getbyuserid: %v", err)
 		return nil, err
 	}
 
 	var orders []*Order
 	if err := cur.All(ctx, &orders); err != nil {
-		log.Printf("order.getbyuserid.cur: %v", err)
 		return nil, err
 	}
 
@@ -116,7 +109,6 @@ func (r *MongoOrderRepository) Update(ctx context.Context, id string, input *Upd
 	err := r.collection.FindOneAndUpdate(ctx, filter, update, opts).Decode(&updatedOrder)
 
 	if err != nil {
-		log.Printf("order.update: %v", err)
 		return nil, err
 	}
 
@@ -128,7 +120,6 @@ func (r *MongoOrderRepository) Delete(ctx context.Context, id string) error {
 
 	res, err := r.collection.DeleteOne(ctx, filter)
 	if err != nil {
-		log.Printf("order.delete: %v", err)
 		return err
 	}
 	if res.DeletedCount == 0 {

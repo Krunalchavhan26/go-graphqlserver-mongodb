@@ -2,7 +2,6 @@ package categories
 
 import (
 	"context"
-	"log"
 	"strings"
 
 	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/apperr"
@@ -34,7 +33,6 @@ func (s *DefaultCategoryService) Create(ctx context.Context, name string, descri
 
 	category, err := s.repo.Create(ctx, &Category{Name: name, Description: strings.TrimSpace(description)})
 	if err != nil {
-		log.Printf("category.service.create: %v", err)
 		return nil, err
 	}
 
@@ -44,7 +42,6 @@ func (s *DefaultCategoryService) Create(ctx context.Context, name string, descri
 func (s *DefaultCategoryService) GetByID(ctx context.Context, id string) (*Category, error) {
 	category, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		log.Printf("category.service.getbyid: %v", err)
 		return nil, apperr.NotFound(err)
 	}
 	if category == nil {
@@ -57,7 +54,6 @@ func (s *DefaultCategoryService) GetByID(ctx context.Context, id string) (*Categ
 func (s *DefaultCategoryService) GetAll(ctx context.Context) ([]*Category, error) {
 	categories, err := s.repo.GetAll(ctx)
 	if err != nil {
-		log.Printf("category.service.getall: %v", err)
 		return nil, err
 	}
 	if categories == nil {
@@ -82,7 +78,6 @@ func (s *DefaultCategoryService) Update(ctx context.Context, id string, input *U
 
 	category, err := s.repo.Update(ctx, id, input)
 	if err != nil {
-		log.Printf("category.service.update: %v", err)
 		return nil, apperr.NotFound(err)
 	}
 
@@ -92,7 +87,6 @@ func (s *DefaultCategoryService) Update(ctx context.Context, id string, input *U
 func (s *DefaultCategoryService) Delete(ctx context.Context, id string) error {
 	err := s.repo.Delete(ctx, id)
 	if err != nil {
-		log.Printf("category.service.delete: %v", err)
 		return apperr.NotFound(err)
 	}
 

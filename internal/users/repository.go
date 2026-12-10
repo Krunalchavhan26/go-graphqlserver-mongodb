@@ -2,7 +2,6 @@ package users
 
 import (
 	"context"
-	"log"
 	"time"
 
 	"go.mongodb.org/mongo-driver/bson"
@@ -42,7 +41,6 @@ func (r *MongoUserRepository) Create(ctx context.Context, user *User) (*User, er
 	_, err := r.collection.InsertOne(ctx, user)
 
 	if err != nil {
-		log.Printf("user.create: %v", err)
 		return nil, err
 	}
 
@@ -56,7 +54,6 @@ func (r *MongoUserRepository) GetByID(ctx context.Context, id string) (*User, er
 	var user *User
 	err := r.collection.FindOne(ctx, filter).Decode(&user)
 	if err != nil {
-		log.Printf("user.getbyid: %v", err)
 		return nil, err
 	}
 	return user, nil
@@ -66,13 +63,11 @@ func (r *MongoUserRepository) GetAll(ctx context.Context) ([]*User, error) {
 
 	cur, err := r.collection.Find(ctx, bson.M{})
 	if err != nil {
-		log.Printf("user.getall: %v", err)
 		return nil, err
 	}
 
 	var users []*User
 	if err := cur.All(ctx, &users); err != nil {
-		log.Printf("user.getall.cur: %v", err)
 		return nil, err
 	}
 
@@ -101,7 +96,6 @@ func (r *MongoUserRepository) Update(ctx context.Context, id string, input *Upda
 	err := r.collection.FindOneAndUpdate(ctx, filter, update, opts).Decode(&updatedUser)
 
 	if err != nil {
-		log.Printf("user.update: %v", err)
 		return nil, err
 	}
 
@@ -113,7 +107,6 @@ func (r *MongoUserRepository) Delete(ctx context.Context, id string) error {
 
 	res, err := r.collection.DeleteOne(ctx, filter)
 	if err != nil {
-		log.Printf("user.delete: %v", err)
 		return err
 	}
 	if res.DeletedCount == 0 {

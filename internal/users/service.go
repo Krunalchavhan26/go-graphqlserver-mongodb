@@ -2,7 +2,6 @@ package users
 
 import (
 	"context"
-	"log"
 	"net/mail"
 	"strings"
 
@@ -38,7 +37,6 @@ func (s *DefaultUserService) Create(ctx context.Context, name string, email stri
 
 	user, err := s.repo.Create(ctx, &User{Name: name, Email: strings.TrimSpace(email)})
 	if err != nil {
-		log.Printf("user.service.create: %v", err)
 		return nil, err
 	}
 
@@ -48,7 +46,6 @@ func (s *DefaultUserService) Create(ctx context.Context, name string, email stri
 func (s *DefaultUserService) GetByID(ctx context.Context, id string) (*User, error) {
 	user, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		log.Printf("user.service.getbyid: %v", err)
 		return nil, apperr.NotFound(err)
 	}
 	if user == nil {
@@ -61,7 +58,6 @@ func (s *DefaultUserService) GetByID(ctx context.Context, id string) (*User, err
 func (s *DefaultUserService) GetAll(ctx context.Context) ([]*User, error) {
 	users, err := s.repo.GetAll(ctx)
 	if err != nil {
-		log.Printf("user.service.getall: %v", err)
 		return nil, err
 	}
 	if users == nil {
@@ -94,7 +90,6 @@ func (s *DefaultUserService) Update(ctx context.Context, id string, input *Updat
 
 	user, err := s.repo.Update(ctx, id, input)
 	if err != nil {
-		log.Printf("user.service.update: %v", err)
 		return nil, apperr.NotFound(err)
 	}
 
@@ -104,7 +99,6 @@ func (s *DefaultUserService) Update(ctx context.Context, id string, input *Updat
 func (s *DefaultUserService) Delete(ctx context.Context, id string) error {
 	err := s.repo.Delete(ctx, id)
 	if err != nil {
-		log.Printf("user.service.delete: %v", err)
 		return apperr.NotFound(err)
 	}
 

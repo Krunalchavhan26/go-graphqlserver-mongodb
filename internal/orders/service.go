@@ -2,7 +2,6 @@ package orders
 
 import (
 	"context"
-	"log"
 
 	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/apperr"
 	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/products"
@@ -86,7 +85,6 @@ func (s *DefaultOrderService) Create(ctx context.Context, userID string, product
 		Status:     StatusPending,
 	})
 	if err != nil {
-		log.Printf("order.service.create: %v", err)
 		return nil, err
 	}
 
@@ -96,7 +94,6 @@ func (s *DefaultOrderService) Create(ctx context.Context, userID string, product
 func (s *DefaultOrderService) GetByID(ctx context.Context, id string) (*Order, error) {
 	order, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		log.Printf("order.service.getbyid: %v", err)
 		return nil, apperr.NotFound(err)
 	}
 	if order == nil {
@@ -109,7 +106,6 @@ func (s *DefaultOrderService) GetByID(ctx context.Context, id string) (*Order, e
 func (s *DefaultOrderService) GetAll(ctx context.Context) ([]*Order, error) {
 	orders, err := s.repo.GetAll(ctx)
 	if err != nil {
-		log.Printf("order.service.getall: %v", err)
 		return nil, err
 	}
 	if orders == nil {
@@ -122,7 +118,6 @@ func (s *DefaultOrderService) GetAll(ctx context.Context) ([]*Order, error) {
 func (s *DefaultOrderService) GetByUserID(ctx context.Context, id string) ([]*Order, error) {
 	orders, err := s.repo.GetByUserID(ctx, id)
 	if err != nil {
-		log.Printf("order.service.getbyuserid: %v", err)
 		return nil, err
 	}
 	if orders == nil {
@@ -145,7 +140,6 @@ func (s *DefaultOrderService) Update(ctx context.Context, id string, input *Upda
 
 	order, err := s.repo.Update(ctx, id, input)
 	if err != nil {
-		log.Printf("order.service.update: %v", err)
 		return nil, apperr.NotFound(err)
 	}
 
@@ -155,7 +149,6 @@ func (s *DefaultOrderService) Update(ctx context.Context, id string, input *Upda
 func (s *DefaultOrderService) Delete(ctx context.Context, id string) error {
 	err := s.repo.Delete(ctx, id)
 	if err != nil {
-		log.Printf("order.service.delete: %v", err)
 		return apperr.NotFound(err)
 	}
 

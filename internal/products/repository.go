@@ -2,7 +2,6 @@ package products
 
 import (
 	"context"
-	"log"
 
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -43,7 +42,6 @@ func (r *MongoProductRepository) Create(ctx context.Context, product *Product) (
 	_, err := r.collection.InsertOne(ctx, product)
 
 	if err != nil {
-		log.Printf("product.create: %v", err)
 		return nil, err
 	}
 	return product, nil
@@ -56,7 +54,6 @@ func (r *MongoProductRepository) GetByID(ctx context.Context, id string) (*Produ
 	var product *Product
 	err := r.collection.FindOne(ctx, filter).Decode(&product)
 	if err != nil {
-		log.Printf("product.getbyid: %v", err)
 		return nil, err
 	}
 	return product, nil
@@ -72,13 +69,11 @@ func (r *MongoProductRepository) GetByIDs(ctx context.Context, ids []string) ([]
 
 	cursor, err := r.collection.Find(ctx, filter)
 	if err != nil {
-		log.Printf("product.getbyids: %v", err)
 		return nil, err
 	}
 
 	var products []*Product
 	if err := cursor.All(ctx, &products); err != nil {
-		log.Printf("product.getbyids.cur: %v", err)
 		return nil, err
 	}
 
@@ -88,13 +83,11 @@ func (r *MongoProductRepository) GetByIDs(ctx context.Context, ids []string) ([]
 func (r *MongoProductRepository) GetAll(ctx context.Context) ([]*Product, error) {
 	cur, err := r.collection.Find(ctx, bson.M{})
 	if err != nil {
-		log.Printf("product.getall: %v", err)
 		return nil, err
 	}
 
 	var products []*Product
 	if err := cur.All(ctx, &products); err != nil {
-		log.Printf("product.getall: %v", err)
 		return nil, err
 	}
 
@@ -107,13 +100,11 @@ func (r *MongoProductRepository) GetByCategoryID(ctx context.Context, id string)
 
 	cur, err := r.collection.Find(ctx, filter)
 	if err != nil {
-		log.Printf("product.getbycategoryid: %v", err)
 		return nil, err
 	}
 
 	var products []*Product
 	if err := cur.All(ctx, &products); err != nil {
-		log.Printf("product.getbycategoryid.cur: %v", err)
 		return nil, err
 	}
 
@@ -150,7 +141,6 @@ func (r *MongoProductRepository) Update(ctx context.Context, id string, input *U
 	err := r.collection.FindOneAndUpdate(ctx, filter, update, opts).Decode(&updatedProduct)
 
 	if err != nil {
-		log.Printf("product.update: %v", err)
 		return nil, err
 	}
 
@@ -162,7 +152,6 @@ func (r *MongoProductRepository) Delete(ctx context.Context, id string) error {
 
 	res, err := r.collection.DeleteOne(ctx, filter)
 	if err != nil {
-		log.Printf("product.delete: %v", err)
 		return err
 	}
 	if res.DeletedCount == 0 {
