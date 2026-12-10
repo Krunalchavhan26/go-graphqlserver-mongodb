@@ -12,38 +12,54 @@ import (
 
 	"github.com/99designs/gqlgen/graphql"
 	"github.com/99designs/gqlgen/graphql/introspection"
-	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/graph/model"
+	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/categories"
+	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/orders"
+	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/products"
+	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/users"
 	"github.com/vektah/gqlparser/v2/ast"
 )
 
 // region    ************************** generated!.gotpl **************************
 
+type CategoryResolver interface {
+	Products(ctx context.Context, obj *categories.Category) ([]*products.Product, error)
+}
 type MutationResolver interface {
-	CreateUser(ctx context.Context, name string, email string) (*model.User, error)
-	UpdateUser(ctx context.Context, id string, input model.UpdateUserInput) (*model.User, error)
+	CreateUser(ctx context.Context, name string, email string) (*users.User, error)
+	UpdateUser(ctx context.Context, id string, input users.UpdateUserInput) (*users.User, error)
 	DeleteUser(ctx context.Context, id string) (bool, error)
-	CreateProduct(ctx context.Context, name string, price float64, categoryID string, stock int) (*model.Product, error)
-	UpdateProduct(ctx context.Context, id string, input model.UpdateProductInput) (*model.Product, error)
+	CreateProduct(ctx context.Context, name string, price float64, categoryID string, stock int) (*products.Product, error)
+	UpdateProduct(ctx context.Context, id string, input products.UpdateProductInput) (*products.Product, error)
 	DeleteProduct(ctx context.Context, id string) (bool, error)
-	CreateCategory(ctx context.Context, name string, description string) (*model.Category, error)
-	UpdateCategory(ctx context.Context, id string, input model.UpdateCategoryInput) (*model.Category, error)
+	CreateCategory(ctx context.Context, name string, description string) (*categories.Category, error)
+	UpdateCategory(ctx context.Context, id string, input categories.UpdateCategoryInput) (*categories.Category, error)
 	DeleteCategory(ctx context.Context, id string) (bool, error)
-	CreateOrder(ctx context.Context, userID string, productIds []string) (*model.Order, error)
-	UpdateOrder(ctx context.Context, id string, input model.UpdateOrderInput) (*model.Order, error)
+	CreateOrder(ctx context.Context, userID string, productIds []string) (*orders.Order, error)
+	UpdateOrder(ctx context.Context, id string, input orders.UpdateOrderInput) (*orders.Order, error)
 	DeleteOrder(ctx context.Context, id string) (bool, error)
 }
+type OrderResolver interface {
+	User(ctx context.Context, obj *orders.Order) (*users.User, error)
+	Products(ctx context.Context, obj *orders.Order) ([]*products.Product, error)
+}
+type ProductResolver interface {
+	Category(ctx context.Context, obj *products.Product) (*categories.Category, error)
+}
 type QueryResolver interface {
-	Users(ctx context.Context) ([]*model.User, error)
-	User(ctx context.Context, id string) (*model.User, error)
-	Products(ctx context.Context) ([]*model.Product, error)
-	Product(ctx context.Context, id string) (*model.Product, error)
-	ProductsByCategory(ctx context.Context, categoryID string) ([]*model.Product, error)
-	ProductsByIds(ctx context.Context, ids []string) ([]*model.Product, error)
-	Categories(ctx context.Context) ([]*model.Category, error)
-	Category(ctx context.Context, id string) (*model.Category, error)
-	Orders(ctx context.Context) ([]*model.Order, error)
-	Order(ctx context.Context, id string) (*model.Order, error)
-	OrdersByUser(ctx context.Context, userID string) ([]*model.Order, error)
+	Users(ctx context.Context) ([]*users.User, error)
+	User(ctx context.Context, id string) (*users.User, error)
+	Products(ctx context.Context) ([]*products.Product, error)
+	Product(ctx context.Context, id string) (*products.Product, error)
+	ProductsByCategory(ctx context.Context, categoryID string) ([]*products.Product, error)
+	ProductsByIds(ctx context.Context, ids []string) ([]*products.Product, error)
+	Categories(ctx context.Context) ([]*categories.Category, error)
+	Category(ctx context.Context, id string) (*categories.Category, error)
+	Orders(ctx context.Context) ([]*orders.Order, error)
+	Order(ctx context.Context, id string) (*orders.Order, error)
+	OrdersByUser(ctx context.Context, userID string) ([]*orders.Order, error)
+}
+type UserResolver interface {
+	Orders(ctx context.Context, obj *users.User) ([]*orders.Order, error)
 }
 
 // endregion ************************** generated!.gotpl **************************
@@ -222,8 +238,8 @@ func (ec *executionContext) field_Mutation_updateCategory_args(ctx context.Conte
 	}
 	args["id"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
-		func(ctx context.Context, v any) (model.UpdateCategoryInput, error) {
-			return ec.unmarshalNUpdateCategoryInput2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐUpdateCategoryInput(ctx, v)
+		func(ctx context.Context, v any) (categories.UpdateCategoryInput, error) {
+			return ec.unmarshalNUpdateCategoryInput2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋcategoriesᚐUpdateCategoryInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -244,8 +260,8 @@ func (ec *executionContext) field_Mutation_updateOrder_args(ctx context.Context,
 	}
 	args["id"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
-		func(ctx context.Context, v any) (model.UpdateOrderInput, error) {
-			return ec.unmarshalNUpdateOrderInput2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐUpdateOrderInput(ctx, v)
+		func(ctx context.Context, v any) (orders.UpdateOrderInput, error) {
+			return ec.unmarshalNUpdateOrderInput2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋordersᚐUpdateOrderInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -266,8 +282,8 @@ func (ec *executionContext) field_Mutation_updateProduct_args(ctx context.Contex
 	}
 	args["id"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
-		func(ctx context.Context, v any) (model.UpdateProductInput, error) {
-			return ec.unmarshalNUpdateProductInput2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐUpdateProductInput(ctx, v)
+		func(ctx context.Context, v any) (products.UpdateProductInput, error) {
+			return ec.unmarshalNUpdateProductInput2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋproductsᚐUpdateProductInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -288,8 +304,8 @@ func (ec *executionContext) field_Mutation_updateUser_args(ctx context.Context, 
 	}
 	args["id"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
-		func(ctx context.Context, v any) (model.UpdateUserInput, error) {
-			return ec.unmarshalNUpdateUserInput2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐUpdateUserInput(ctx, v)
+		func(ctx context.Context, v any) (users.UpdateUserInput, error) {
+			return ec.unmarshalNUpdateUserInput2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋusersᚐUpdateUserInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -414,7 +430,7 @@ func (ec *executionContext) field_Query_user_args(ctx context.Context, rawArgs m
 
 // region    **************************** field.gotpl *****************************
 
-func (ec *executionContext) _Category_id(ctx context.Context, field graphql.CollectedField, obj *model.Category) (ret graphql.Marshaler) {
+func (ec *executionContext) _Category_id(ctx context.Context, field graphql.CollectedField, obj *categories.Category) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -437,7 +453,7 @@ func (ec *executionContext) fieldContext_Category_id(_ context.Context, field gr
 	return graphql.NewScalarFieldContext("Category", field, false, false, "ID")
 }
 
-func (ec *executionContext) _Category_name(ctx context.Context, field graphql.CollectedField, obj *model.Category) (ret graphql.Marshaler) {
+func (ec *executionContext) _Category_name(ctx context.Context, field graphql.CollectedField, obj *categories.Category) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -460,7 +476,7 @@ func (ec *executionContext) fieldContext_Category_name(_ context.Context, field 
 	return graphql.NewScalarFieldContext("Category", field, false, false, "String")
 }
 
-func (ec *executionContext) _Category_description(ctx context.Context, field graphql.CollectedField, obj *model.Category) (ret graphql.Marshaler) {
+func (ec *executionContext) _Category_description(ctx context.Context, field graphql.CollectedField, obj *categories.Category) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -483,7 +499,7 @@ func (ec *executionContext) fieldContext_Category_description(_ context.Context,
 	return graphql.NewScalarFieldContext("Category", field, false, false, "String")
 }
 
-func (ec *executionContext) _Category_products(ctx context.Context, field graphql.CollectedField, obj *model.Category) (ret graphql.Marshaler) {
+func (ec *executionContext) _Category_products(ctx context.Context, field graphql.CollectedField, obj *categories.Category) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -492,11 +508,11 @@ func (ec *executionContext) _Category_products(ctx context.Context, field graphq
 			return ec.fieldContext_Category_products(ctx, field)
 		},
 		func(ctx context.Context) (any, error) {
-			return obj.Products, nil
+			return ec.Resolvers.Category().Products(ctx, obj)
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*model.Product) graphql.Marshaler {
-			return ec.marshalNProduct2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐProductᚄ(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v []*products.Product) graphql.Marshaler {
+			return ec.marshalNProduct2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋproductsᚐProductᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -506,8 +522,8 @@ func (ec *executionContext) fieldContext_Category_products(_ context.Context, fi
 	fc = &graphql.FieldContext{
 		Object:     "Category",
 		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
+		IsMethod:   true,
+		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 			return ec.childFields_Product(ctx, field)
 		},
@@ -528,8 +544,8 @@ func (ec *executionContext) _Mutation_createUser(ctx context.Context, field grap
 			return ec.Resolvers.Mutation().CreateUser(ctx, fc.Args["name"].(string), fc.Args["email"].(string))
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *model.User) graphql.Marshaler {
-			return ec.marshalNUser2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐUser(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v *users.User) graphql.Marshaler {
+			return ec.marshalNUser2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋusersᚐUser(ctx, selections, v)
 		},
 		true,
 		true,
@@ -569,11 +585,11 @@ func (ec *executionContext) _Mutation_updateUser(ctx context.Context, field grap
 		},
 		func(ctx context.Context) (any, error) {
 			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().UpdateUser(ctx, fc.Args["id"].(string), fc.Args["input"].(model.UpdateUserInput))
+			return ec.Resolvers.Mutation().UpdateUser(ctx, fc.Args["id"].(string), fc.Args["input"].(users.UpdateUserInput))
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *model.User) graphql.Marshaler {
-			return ec.marshalNUser2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐUser(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v *users.User) graphql.Marshaler {
+			return ec.marshalNUser2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋusersᚐUser(ctx, selections, v)
 		},
 		true,
 		true,
@@ -660,8 +676,8 @@ func (ec *executionContext) _Mutation_createProduct(ctx context.Context, field g
 			return ec.Resolvers.Mutation().CreateProduct(ctx, fc.Args["name"].(string), fc.Args["price"].(float64), fc.Args["categoryId"].(string), fc.Args["stock"].(int))
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *model.Product) graphql.Marshaler {
-			return ec.marshalNProduct2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐProduct(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v *products.Product) graphql.Marshaler {
+			return ec.marshalNProduct2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋproductsᚐProduct(ctx, selections, v)
 		},
 		true,
 		true,
@@ -701,11 +717,11 @@ func (ec *executionContext) _Mutation_updateProduct(ctx context.Context, field g
 		},
 		func(ctx context.Context) (any, error) {
 			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().UpdateProduct(ctx, fc.Args["id"].(string), fc.Args["input"].(model.UpdateProductInput))
+			return ec.Resolvers.Mutation().UpdateProduct(ctx, fc.Args["id"].(string), fc.Args["input"].(products.UpdateProductInput))
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *model.Product) graphql.Marshaler {
-			return ec.marshalNProduct2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐProduct(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v *products.Product) graphql.Marshaler {
+			return ec.marshalNProduct2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋproductsᚐProduct(ctx, selections, v)
 		},
 		true,
 		true,
@@ -792,8 +808,8 @@ func (ec *executionContext) _Mutation_createCategory(ctx context.Context, field 
 			return ec.Resolvers.Mutation().CreateCategory(ctx, fc.Args["name"].(string), fc.Args["description"].(string))
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *model.Category) graphql.Marshaler {
-			return ec.marshalNCategory2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐCategory(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v *categories.Category) graphql.Marshaler {
+			return ec.marshalNCategory2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋcategoriesᚐCategory(ctx, selections, v)
 		},
 		true,
 		true,
@@ -833,11 +849,11 @@ func (ec *executionContext) _Mutation_updateCategory(ctx context.Context, field 
 		},
 		func(ctx context.Context) (any, error) {
 			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().UpdateCategory(ctx, fc.Args["id"].(string), fc.Args["input"].(model.UpdateCategoryInput))
+			return ec.Resolvers.Mutation().UpdateCategory(ctx, fc.Args["id"].(string), fc.Args["input"].(categories.UpdateCategoryInput))
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *model.Category) graphql.Marshaler {
-			return ec.marshalNCategory2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐCategory(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v *categories.Category) graphql.Marshaler {
+			return ec.marshalNCategory2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋcategoriesᚐCategory(ctx, selections, v)
 		},
 		true,
 		true,
@@ -924,8 +940,8 @@ func (ec *executionContext) _Mutation_createOrder(ctx context.Context, field gra
 			return ec.Resolvers.Mutation().CreateOrder(ctx, fc.Args["userId"].(string), fc.Args["productIds"].([]string))
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *model.Order) graphql.Marshaler {
-			return ec.marshalNOrder2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐOrder(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v *orders.Order) graphql.Marshaler {
+			return ec.marshalNOrder2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋordersᚐOrder(ctx, selections, v)
 		},
 		true,
 		true,
@@ -965,11 +981,11 @@ func (ec *executionContext) _Mutation_updateOrder(ctx context.Context, field gra
 		},
 		func(ctx context.Context) (any, error) {
 			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().UpdateOrder(ctx, fc.Args["id"].(string), fc.Args["input"].(model.UpdateOrderInput))
+			return ec.Resolvers.Mutation().UpdateOrder(ctx, fc.Args["id"].(string), fc.Args["input"].(orders.UpdateOrderInput))
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *model.Order) graphql.Marshaler {
-			return ec.marshalNOrder2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐOrder(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v *orders.Order) graphql.Marshaler {
+			return ec.marshalNOrder2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋordersᚐOrder(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1043,7 +1059,7 @@ func (ec *executionContext) fieldContext_Mutation_deleteOrder(ctx context.Contex
 	return fc, nil
 }
 
-func (ec *executionContext) _Order_id(ctx context.Context, field graphql.CollectedField, obj *model.Order) (ret graphql.Marshaler) {
+func (ec *executionContext) _Order_id(ctx context.Context, field graphql.CollectedField, obj *orders.Order) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -1066,7 +1082,7 @@ func (ec *executionContext) fieldContext_Order_id(_ context.Context, field graph
 	return graphql.NewScalarFieldContext("Order", field, false, false, "ID")
 }
 
-func (ec *executionContext) _Order_user(ctx context.Context, field graphql.CollectedField, obj *model.Order) (ret graphql.Marshaler) {
+func (ec *executionContext) _Order_user(ctx context.Context, field graphql.CollectedField, obj *orders.Order) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -1075,11 +1091,11 @@ func (ec *executionContext) _Order_user(ctx context.Context, field graphql.Colle
 			return ec.fieldContext_Order_user(ctx, field)
 		},
 		func(ctx context.Context) (any, error) {
-			return obj.User, nil
+			return ec.Resolvers.Order().User(ctx, obj)
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *model.User) graphql.Marshaler {
-			return ec.marshalNUser2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐUser(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v *users.User) graphql.Marshaler {
+			return ec.marshalNUser2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋusersᚐUser(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1089,8 +1105,8 @@ func (ec *executionContext) fieldContext_Order_user(_ context.Context, field gra
 	fc = &graphql.FieldContext{
 		Object:     "Order",
 		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
+		IsMethod:   true,
+		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 			return ec.childFields_User(ctx, field)
 		},
@@ -1098,7 +1114,7 @@ func (ec *executionContext) fieldContext_Order_user(_ context.Context, field gra
 	return fc, nil
 }
 
-func (ec *executionContext) _Order_products(ctx context.Context, field graphql.CollectedField, obj *model.Order) (ret graphql.Marshaler) {
+func (ec *executionContext) _Order_products(ctx context.Context, field graphql.CollectedField, obj *orders.Order) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -1107,11 +1123,11 @@ func (ec *executionContext) _Order_products(ctx context.Context, field graphql.C
 			return ec.fieldContext_Order_products(ctx, field)
 		},
 		func(ctx context.Context) (any, error) {
-			return obj.Products, nil
+			return ec.Resolvers.Order().Products(ctx, obj)
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*model.Product) graphql.Marshaler {
-			return ec.marshalNProduct2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐProductᚄ(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v []*products.Product) graphql.Marshaler {
+			return ec.marshalNProduct2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋproductsᚐProductᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1121,8 +1137,8 @@ func (ec *executionContext) fieldContext_Order_products(_ context.Context, field
 	fc = &graphql.FieldContext{
 		Object:     "Order",
 		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
+		IsMethod:   true,
+		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 			return ec.childFields_Product(ctx, field)
 		},
@@ -1130,7 +1146,7 @@ func (ec *executionContext) fieldContext_Order_products(_ context.Context, field
 	return fc, nil
 }
 
-func (ec *executionContext) _Order_total(ctx context.Context, field graphql.CollectedField, obj *model.Order) (ret graphql.Marshaler) {
+func (ec *executionContext) _Order_total(ctx context.Context, field graphql.CollectedField, obj *orders.Order) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -1153,7 +1169,7 @@ func (ec *executionContext) fieldContext_Order_total(_ context.Context, field gr
 	return graphql.NewScalarFieldContext("Order", field, false, false, "Float")
 }
 
-func (ec *executionContext) _Order_status(ctx context.Context, field graphql.CollectedField, obj *model.Order) (ret graphql.Marshaler) {
+func (ec *executionContext) _Order_status(ctx context.Context, field graphql.CollectedField, obj *orders.Order) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -1165,8 +1181,8 @@ func (ec *executionContext) _Order_status(ctx context.Context, field graphql.Col
 			return obj.Status, nil
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v model.OrderStatus) graphql.Marshaler {
-			return ec.marshalNOrderStatus2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐOrderStatus(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v orders.Status) graphql.Marshaler {
+			return ec.marshalNOrderStatus2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋordersᚐStatus(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1176,7 +1192,7 @@ func (ec *executionContext) fieldContext_Order_status(_ context.Context, field g
 	return graphql.NewScalarFieldContext("Order", field, false, false, "OrderStatus")
 }
 
-func (ec *executionContext) _Order_createdAt(ctx context.Context, field graphql.CollectedField, obj *model.Order) (ret graphql.Marshaler) {
+func (ec *executionContext) _Order_createdAt(ctx context.Context, field graphql.CollectedField, obj *orders.Order) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -1199,7 +1215,7 @@ func (ec *executionContext) fieldContext_Order_createdAt(_ context.Context, fiel
 	return graphql.NewScalarFieldContext("Order", field, false, false, "DateTime")
 }
 
-func (ec *executionContext) _Product_id(ctx context.Context, field graphql.CollectedField, obj *model.Product) (ret graphql.Marshaler) {
+func (ec *executionContext) _Product_id(ctx context.Context, field graphql.CollectedField, obj *products.Product) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -1222,7 +1238,7 @@ func (ec *executionContext) fieldContext_Product_id(_ context.Context, field gra
 	return graphql.NewScalarFieldContext("Product", field, false, false, "ID")
 }
 
-func (ec *executionContext) _Product_name(ctx context.Context, field graphql.CollectedField, obj *model.Product) (ret graphql.Marshaler) {
+func (ec *executionContext) _Product_name(ctx context.Context, field graphql.CollectedField, obj *products.Product) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -1245,7 +1261,7 @@ func (ec *executionContext) fieldContext_Product_name(_ context.Context, field g
 	return graphql.NewScalarFieldContext("Product", field, false, false, "String")
 }
 
-func (ec *executionContext) _Product_price(ctx context.Context, field graphql.CollectedField, obj *model.Product) (ret graphql.Marshaler) {
+func (ec *executionContext) _Product_price(ctx context.Context, field graphql.CollectedField, obj *products.Product) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -1268,7 +1284,7 @@ func (ec *executionContext) fieldContext_Product_price(_ context.Context, field 
 	return graphql.NewScalarFieldContext("Product", field, false, false, "Float")
 }
 
-func (ec *executionContext) _Product_categoryId(ctx context.Context, field graphql.CollectedField, obj *model.Product) (ret graphql.Marshaler) {
+func (ec *executionContext) _Product_categoryId(ctx context.Context, field graphql.CollectedField, obj *products.Product) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -1291,7 +1307,7 @@ func (ec *executionContext) fieldContext_Product_categoryId(_ context.Context, f
 	return graphql.NewScalarFieldContext("Product", field, false, false, "ID")
 }
 
-func (ec *executionContext) _Product_category(ctx context.Context, field graphql.CollectedField, obj *model.Product) (ret graphql.Marshaler) {
+func (ec *executionContext) _Product_category(ctx context.Context, field graphql.CollectedField, obj *products.Product) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -1300,11 +1316,11 @@ func (ec *executionContext) _Product_category(ctx context.Context, field graphql
 			return ec.fieldContext_Product_category(ctx, field)
 		},
 		func(ctx context.Context) (any, error) {
-			return obj.Category, nil
+			return ec.Resolvers.Product().Category(ctx, obj)
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *model.Category) graphql.Marshaler {
-			return ec.marshalNCategory2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐCategory(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v *categories.Category) graphql.Marshaler {
+			return ec.marshalNCategory2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋcategoriesᚐCategory(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1314,8 +1330,8 @@ func (ec *executionContext) fieldContext_Product_category(_ context.Context, fie
 	fc = &graphql.FieldContext{
 		Object:     "Product",
 		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
+		IsMethod:   true,
+		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 			return ec.childFields_Category(ctx, field)
 		},
@@ -1323,7 +1339,7 @@ func (ec *executionContext) fieldContext_Product_category(_ context.Context, fie
 	return fc, nil
 }
 
-func (ec *executionContext) _Product_stock(ctx context.Context, field graphql.CollectedField, obj *model.Product) (ret graphql.Marshaler) {
+func (ec *executionContext) _Product_stock(ctx context.Context, field graphql.CollectedField, obj *products.Product) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -1358,8 +1374,8 @@ func (ec *executionContext) _Query_users(ctx context.Context, field graphql.Coll
 			return ec.Resolvers.Query().Users(ctx)
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*model.User) graphql.Marshaler {
-			return ec.marshalNUser2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐUserᚄ(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v []*users.User) graphql.Marshaler {
+			return ec.marshalNUser2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋusersᚐUserᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1391,8 +1407,8 @@ func (ec *executionContext) _Query_user(ctx context.Context, field graphql.Colle
 			return ec.Resolvers.Query().User(ctx, fc.Args["id"].(string))
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *model.User) graphql.Marshaler {
-			return ec.marshalNUser2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐUser(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v *users.User) graphql.Marshaler {
+			return ec.marshalNUser2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋusersᚐUser(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1434,8 +1450,8 @@ func (ec *executionContext) _Query_products(ctx context.Context, field graphql.C
 			return ec.Resolvers.Query().Products(ctx)
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*model.Product) graphql.Marshaler {
-			return ec.marshalNProduct2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐProductᚄ(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v []*products.Product) graphql.Marshaler {
+			return ec.marshalNProduct2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋproductsᚐProductᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1467,8 +1483,8 @@ func (ec *executionContext) _Query_product(ctx context.Context, field graphql.Co
 			return ec.Resolvers.Query().Product(ctx, fc.Args["id"].(string))
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *model.Product) graphql.Marshaler {
-			return ec.marshalNProduct2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐProduct(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v *products.Product) graphql.Marshaler {
+			return ec.marshalNProduct2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋproductsᚐProduct(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1511,8 +1527,8 @@ func (ec *executionContext) _Query_productsByCategory(ctx context.Context, field
 			return ec.Resolvers.Query().ProductsByCategory(ctx, fc.Args["categoryId"].(string))
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*model.Product) graphql.Marshaler {
-			return ec.marshalNProduct2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐProductᚄ(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v []*products.Product) graphql.Marshaler {
+			return ec.marshalNProduct2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋproductsᚐProductᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1555,8 +1571,8 @@ func (ec *executionContext) _Query_productsByIds(ctx context.Context, field grap
 			return ec.Resolvers.Query().ProductsByIds(ctx, fc.Args["ids"].([]string))
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*model.Product) graphql.Marshaler {
-			return ec.marshalNProduct2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐProductᚄ(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v []*products.Product) graphql.Marshaler {
+			return ec.marshalNProduct2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋproductsᚐProductᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1598,8 +1614,8 @@ func (ec *executionContext) _Query_categories(ctx context.Context, field graphql
 			return ec.Resolvers.Query().Categories(ctx)
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*model.Category) graphql.Marshaler {
-			return ec.marshalNCategory2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐCategoryᚄ(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v []*categories.Category) graphql.Marshaler {
+			return ec.marshalNCategory2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋcategoriesᚐCategoryᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1631,8 +1647,8 @@ func (ec *executionContext) _Query_category(ctx context.Context, field graphql.C
 			return ec.Resolvers.Query().Category(ctx, fc.Args["id"].(string))
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *model.Category) graphql.Marshaler {
-			return ec.marshalNCategory2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐCategory(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v *categories.Category) graphql.Marshaler {
+			return ec.marshalNCategory2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋcategoriesᚐCategory(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1674,8 +1690,8 @@ func (ec *executionContext) _Query_orders(ctx context.Context, field graphql.Col
 			return ec.Resolvers.Query().Orders(ctx)
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*model.Order) graphql.Marshaler {
-			return ec.marshalNOrder2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐOrderᚄ(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v []*orders.Order) graphql.Marshaler {
+			return ec.marshalNOrder2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋordersᚐOrderᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1707,8 +1723,8 @@ func (ec *executionContext) _Query_order(ctx context.Context, field graphql.Coll
 			return ec.Resolvers.Query().Order(ctx, fc.Args["id"].(string))
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *model.Order) graphql.Marshaler {
-			return ec.marshalNOrder2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐOrder(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v *orders.Order) graphql.Marshaler {
+			return ec.marshalNOrder2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋordersᚐOrder(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1751,8 +1767,8 @@ func (ec *executionContext) _Query_ordersByUser(ctx context.Context, field graph
 			return ec.Resolvers.Query().OrdersByUser(ctx, fc.Args["userId"].(string))
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*model.Order) graphql.Marshaler {
-			return ec.marshalNOrder2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐOrderᚄ(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v []*orders.Order) graphql.Marshaler {
+			return ec.marshalNOrder2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋordersᚐOrderᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1858,7 +1874,7 @@ func (ec *executionContext) fieldContext_Query___schema(_ context.Context, field
 	return fc, nil
 }
 
-func (ec *executionContext) _User_id(ctx context.Context, field graphql.CollectedField, obj *model.User) (ret graphql.Marshaler) {
+func (ec *executionContext) _User_id(ctx context.Context, field graphql.CollectedField, obj *users.User) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -1881,7 +1897,7 @@ func (ec *executionContext) fieldContext_User_id(_ context.Context, field graphq
 	return graphql.NewScalarFieldContext("User", field, false, false, "ID")
 }
 
-func (ec *executionContext) _User_name(ctx context.Context, field graphql.CollectedField, obj *model.User) (ret graphql.Marshaler) {
+func (ec *executionContext) _User_name(ctx context.Context, field graphql.CollectedField, obj *users.User) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -1904,7 +1920,7 @@ func (ec *executionContext) fieldContext_User_name(_ context.Context, field grap
 	return graphql.NewScalarFieldContext("User", field, false, false, "String")
 }
 
-func (ec *executionContext) _User_email(ctx context.Context, field graphql.CollectedField, obj *model.User) (ret graphql.Marshaler) {
+func (ec *executionContext) _User_email(ctx context.Context, field graphql.CollectedField, obj *users.User) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -1927,7 +1943,7 @@ func (ec *executionContext) fieldContext_User_email(_ context.Context, field gra
 	return graphql.NewScalarFieldContext("User", field, false, false, "String")
 }
 
-func (ec *executionContext) _User_createdAt(ctx context.Context, field graphql.CollectedField, obj *model.User) (ret graphql.Marshaler) {
+func (ec *executionContext) _User_createdAt(ctx context.Context, field graphql.CollectedField, obj *users.User) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -1950,7 +1966,7 @@ func (ec *executionContext) fieldContext_User_createdAt(_ context.Context, field
 	return graphql.NewScalarFieldContext("User", field, false, false, "DateTime")
 }
 
-func (ec *executionContext) _User_orders(ctx context.Context, field graphql.CollectedField, obj *model.User) (ret graphql.Marshaler) {
+func (ec *executionContext) _User_orders(ctx context.Context, field graphql.CollectedField, obj *users.User) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
 		ec.OperationContext,
@@ -1959,11 +1975,11 @@ func (ec *executionContext) _User_orders(ctx context.Context, field graphql.Coll
 			return ec.fieldContext_User_orders(ctx, field)
 		},
 		func(ctx context.Context) (any, error) {
-			return obj.Orders, nil
+			return ec.Resolvers.User().Orders(ctx, obj)
 		},
 		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*model.Order) graphql.Marshaler {
-			return ec.marshalNOrder2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐOrderᚄ(ctx, selections, v)
+		func(ctx context.Context, selections ast.SelectionSet, v []*orders.Order) graphql.Marshaler {
+			return ec.marshalNOrder2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋordersᚐOrderᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -1973,8 +1989,8 @@ func (ec *executionContext) fieldContext_User_orders(_ context.Context, field gr
 	fc = &graphql.FieldContext{
 		Object:     "User",
 		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
+		IsMethod:   true,
+		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 			return ec.childFields_Order(ctx, field)
 		},
@@ -1986,8 +2002,8 @@ func (ec *executionContext) fieldContext_User_orders(_ context.Context, field gr
 
 // region    **************************** input.gotpl *****************************
 
-func (ec *executionContext) unmarshalInputUpdateCategoryInput(ctx context.Context, obj any) (model.UpdateCategoryInput, error) {
-	var it model.UpdateCategoryInput
+func (ec *executionContext) unmarshalInputUpdateCategoryInput(ctx context.Context, obj any) (categories.UpdateCategoryInput, error) {
+	var it categories.UpdateCategoryInput
 	if obj == nil {
 		return it, nil
 	}
@@ -2029,14 +2045,14 @@ func (ec *executionContext) unmarshalInputUpdateCategoryInput(ctx context.Contex
 //
 // ctx must come from a gqlgen request; outside one there is no unmarshaler to use
 // and the returned error says so.
-func UnmarshalUpdateCategoryInput(ctx context.Context, raw any) (model.UpdateCategoryInput, error) {
-	var out model.UpdateCategoryInput
+func UnmarshalUpdateCategoryInput(ctx context.Context, raw any) (categories.UpdateCategoryInput, error) {
+	var out categories.UpdateCategoryInput
 	err := graphql.UnmarshalNamedInputFromContext(ctx, "UpdateCategoryInput", raw, &out)
 	return out, err
 }
 
-func (ec *executionContext) unmarshalInputUpdateOrderInput(ctx context.Context, obj any) (model.UpdateOrderInput, error) {
-	var it model.UpdateOrderInput
+func (ec *executionContext) unmarshalInputUpdateOrderInput(ctx context.Context, obj any) (orders.UpdateOrderInput, error) {
+	var it orders.UpdateOrderInput
 	if obj == nil {
 		return it, nil
 	}
@@ -2055,7 +2071,7 @@ func (ec *executionContext) unmarshalInputUpdateOrderInput(ctx context.Context, 
 		switch k {
 		case "status":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("status"))
-			data, err := ec.unmarshalOOrderStatus2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐOrderStatus(ctx, v)
+			data, err := ec.unmarshalOOrderStatus2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋordersᚐStatus(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -2071,14 +2087,14 @@ func (ec *executionContext) unmarshalInputUpdateOrderInput(ctx context.Context, 
 //
 // ctx must come from a gqlgen request; outside one there is no unmarshaler to use
 // and the returned error says so.
-func UnmarshalUpdateOrderInput(ctx context.Context, raw any) (model.UpdateOrderInput, error) {
-	var out model.UpdateOrderInput
+func UnmarshalUpdateOrderInput(ctx context.Context, raw any) (orders.UpdateOrderInput, error) {
+	var out orders.UpdateOrderInput
 	err := graphql.UnmarshalNamedInputFromContext(ctx, "UpdateOrderInput", raw, &out)
 	return out, err
 }
 
-func (ec *executionContext) unmarshalInputUpdateProductInput(ctx context.Context, obj any) (model.UpdateProductInput, error) {
-	var it model.UpdateProductInput
+func (ec *executionContext) unmarshalInputUpdateProductInput(ctx context.Context, obj any) (products.UpdateProductInput, error) {
+	var it products.UpdateProductInput
 	if obj == nil {
 		return it, nil
 	}
@@ -2134,14 +2150,14 @@ func (ec *executionContext) unmarshalInputUpdateProductInput(ctx context.Context
 //
 // ctx must come from a gqlgen request; outside one there is no unmarshaler to use
 // and the returned error says so.
-func UnmarshalUpdateProductInput(ctx context.Context, raw any) (model.UpdateProductInput, error) {
-	var out model.UpdateProductInput
+func UnmarshalUpdateProductInput(ctx context.Context, raw any) (products.UpdateProductInput, error) {
+	var out products.UpdateProductInput
 	err := graphql.UnmarshalNamedInputFromContext(ctx, "UpdateProductInput", raw, &out)
 	return out, err
 }
 
-func (ec *executionContext) unmarshalInputUpdateUserInput(ctx context.Context, obj any) (model.UpdateUserInput, error) {
-	var it model.UpdateUserInput
+func (ec *executionContext) unmarshalInputUpdateUserInput(ctx context.Context, obj any) (users.UpdateUserInput, error) {
+	var it users.UpdateUserInput
 	if obj == nil {
 		return it, nil
 	}
@@ -2183,8 +2199,8 @@ func (ec *executionContext) unmarshalInputUpdateUserInput(ctx context.Context, o
 //
 // ctx must come from a gqlgen request; outside one there is no unmarshaler to use
 // and the returned error says so.
-func UnmarshalUpdateUserInput(ctx context.Context, raw any) (model.UpdateUserInput, error) {
-	var out model.UpdateUserInput
+func UnmarshalUpdateUserInput(ctx context.Context, raw any) (users.UpdateUserInput, error) {
+	var out users.UpdateUserInput
 	err := graphql.UnmarshalNamedInputFromContext(ctx, "UpdateUserInput", raw, &out)
 	return out, err
 }
@@ -2199,7 +2215,7 @@ func UnmarshalUpdateUserInput(ctx context.Context, raw any) (model.UpdateUserInp
 
 var categoryImplementors = []string{"Category"}
 
-func (ec *executionContext) _Category(ctx context.Context, sel ast.SelectionSet, obj *model.Category) graphql.Marshaler {
+func (ec *executionContext) _Category(ctx context.Context, sel ast.SelectionSet, obj *categories.Category) graphql.Marshaler {
 	fields := graphql.CollectFields(ec.OperationContext, sel, categoryImplementors)
 
 	out := graphql.NewFieldSet(fields)
@@ -2211,23 +2227,24 @@ func (ec *executionContext) _Category(ctx context.Context, sel ast.SelectionSet,
 		case "id":
 			out.Values[i] = ec._Category_id(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
-				out.Invalids++
+				atomic.AddUint32(&out.Invalids, 1)
 			}
 		case "name":
 			out.Values[i] = ec._Category_name(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
-				out.Invalids++
+				atomic.AddUint32(&out.Invalids, 1)
 			}
 		case "description":
 			out.Values[i] = ec._Category_description(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
-				out.Invalids++
+				atomic.AddUint32(&out.Invalids, 1)
 			}
 		case "products":
-			out.Values[i] = ec._Category_products(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
+			out.ResolveConcurrently(ec.OperationContext, &deferred, i,
+				true, true,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Category_products(ctx, field, obj)
+				})
 		default:
 			panic("unknown field " + strconv.Quote(field.Name))
 		}
@@ -2367,7 +2384,7 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 
 var orderImplementors = []string{"Order"}
 
-func (ec *executionContext) _Order(ctx context.Context, sel ast.SelectionSet, obj *model.Order) graphql.Marshaler {
+func (ec *executionContext) _Order(ctx context.Context, sel ast.SelectionSet, obj *orders.Order) graphql.Marshaler {
 	fields := graphql.CollectFields(ec.OperationContext, sel, orderImplementors)
 
 	out := graphql.NewFieldSet(fields)
@@ -2379,32 +2396,34 @@ func (ec *executionContext) _Order(ctx context.Context, sel ast.SelectionSet, ob
 		case "id":
 			out.Values[i] = ec._Order_id(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
-				out.Invalids++
+				atomic.AddUint32(&out.Invalids, 1)
 			}
 		case "user":
-			out.Values[i] = ec._Order_user(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
+			out.ResolveConcurrently(ec.OperationContext, &deferred, i,
+				true, true,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Order_user(ctx, field, obj)
+				})
 		case "products":
-			out.Values[i] = ec._Order_products(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
+			out.ResolveConcurrently(ec.OperationContext, &deferred, i,
+				true, true,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Order_products(ctx, field, obj)
+				})
 		case "total":
 			out.Values[i] = ec._Order_total(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
-				out.Invalids++
+				atomic.AddUint32(&out.Invalids, 1)
 			}
 		case "status":
 			out.Values[i] = ec._Order_status(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
-				out.Invalids++
+				atomic.AddUint32(&out.Invalids, 1)
 			}
 		case "createdAt":
 			out.Values[i] = ec._Order_createdAt(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
-				out.Invalids++
+				atomic.AddUint32(&out.Invalids, 1)
 			}
 		default:
 			panic("unknown field " + strconv.Quote(field.Name))
@@ -2425,7 +2444,7 @@ func (ec *executionContext) _Order(ctx context.Context, sel ast.SelectionSet, ob
 
 var productImplementors = []string{"Product"}
 
-func (ec *executionContext) _Product(ctx context.Context, sel ast.SelectionSet, obj *model.Product) graphql.Marshaler {
+func (ec *executionContext) _Product(ctx context.Context, sel ast.SelectionSet, obj *products.Product) graphql.Marshaler {
 	fields := graphql.CollectFields(ec.OperationContext, sel, productImplementors)
 
 	out := graphql.NewFieldSet(fields)
@@ -2437,32 +2456,33 @@ func (ec *executionContext) _Product(ctx context.Context, sel ast.SelectionSet, 
 		case "id":
 			out.Values[i] = ec._Product_id(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
-				out.Invalids++
+				atomic.AddUint32(&out.Invalids, 1)
 			}
 		case "name":
 			out.Values[i] = ec._Product_name(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
-				out.Invalids++
+				atomic.AddUint32(&out.Invalids, 1)
 			}
 		case "price":
 			out.Values[i] = ec._Product_price(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
-				out.Invalids++
+				atomic.AddUint32(&out.Invalids, 1)
 			}
 		case "categoryId":
 			out.Values[i] = ec._Product_categoryId(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
-				out.Invalids++
+				atomic.AddUint32(&out.Invalids, 1)
 			}
 		case "category":
-			out.Values[i] = ec._Product_category(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
+			out.ResolveConcurrently(ec.OperationContext, &deferred, i,
+				true, true,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._Product_category(ctx, field, obj)
+				})
 		case "stock":
 			out.Values[i] = ec._Product_stock(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
-				out.Invalids++
+				atomic.AddUint32(&out.Invalids, 1)
 			}
 		default:
 			panic("unknown field " + strconv.Quote(field.Name))
@@ -2599,7 +2619,7 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 
 var userImplementors = []string{"User"}
 
-func (ec *executionContext) _User(ctx context.Context, sel ast.SelectionSet, obj *model.User) graphql.Marshaler {
+func (ec *executionContext) _User(ctx context.Context, sel ast.SelectionSet, obj *users.User) graphql.Marshaler {
 	fields := graphql.CollectFields(ec.OperationContext, sel, userImplementors)
 
 	out := graphql.NewFieldSet(fields)
@@ -2611,28 +2631,29 @@ func (ec *executionContext) _User(ctx context.Context, sel ast.SelectionSet, obj
 		case "id":
 			out.Values[i] = ec._User_id(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
-				out.Invalids++
+				atomic.AddUint32(&out.Invalids, 1)
 			}
 		case "name":
 			out.Values[i] = ec._User_name(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
-				out.Invalids++
+				atomic.AddUint32(&out.Invalids, 1)
 			}
 		case "email":
 			out.Values[i] = ec._User_email(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
-				out.Invalids++
+				atomic.AddUint32(&out.Invalids, 1)
 			}
 		case "createdAt":
 			out.Values[i] = ec._User_createdAt(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
-				out.Invalids++
+				atomic.AddUint32(&out.Invalids, 1)
 			}
 		case "orders":
-			out.Values[i] = ec._User_orders(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
+			out.ResolveConcurrently(ec.OperationContext, &deferred, i,
+				true, true,
+				func(ctx context.Context) graphql.Marshaler {
+					return ec._User_orders(ctx, field, obj)
+				})
 		default:
 			panic("unknown field " + strconv.Quote(field.Name))
 		}
@@ -2654,11 +2675,11 @@ func (ec *executionContext) _User(ctx context.Context, sel ast.SelectionSet, obj
 
 // region    ***************************** type.gotpl *****************************
 
-func (ec *executionContext) marshalNCategory2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐCategoryᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.Category) graphql.Marshaler {
+func (ec *executionContext) marshalNCategory2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋcategoriesᚐCategoryᚄ(ctx context.Context, sel ast.SelectionSet, v []*categories.Category) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 1000, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNCategory2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐCategory(ctx, sel, v[i])
+		return ec.marshalNCategory2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋcategoriesᚐCategory(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -2670,7 +2691,7 @@ func (ec *executionContext) marshalNCategory2ᚕᚖgithubᚗcomᚋkrunalchavhan2
 	return ret
 }
 
-func (ec *executionContext) marshalNCategory2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐCategory(ctx context.Context, sel ast.SelectionSet, v *model.Category) graphql.Marshaler {
+func (ec *executionContext) marshalNCategory2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋcategoriesᚐCategory(ctx context.Context, sel ast.SelectionSet, v *categories.Category) graphql.Marshaler {
 	if v == nil {
 		graphql.AddInvalidNullError(ctx, "Category!")
 		return graphql.Null
@@ -2692,11 +2713,11 @@ func (ec *executionContext) marshalNDateTime2timeᚐTime(ctx context.Context, se
 	return res
 }
 
-func (ec *executionContext) marshalNOrder2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐOrderᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.Order) graphql.Marshaler {
+func (ec *executionContext) marshalNOrder2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋordersᚐOrderᚄ(ctx context.Context, sel ast.SelectionSet, v []*orders.Order) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 1000, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNOrder2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐOrder(ctx, sel, v[i])
+		return ec.marshalNOrder2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋordersᚐOrder(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -2708,7 +2729,7 @@ func (ec *executionContext) marshalNOrder2ᚕᚖgithubᚗcomᚋkrunalchavhan26�
 	return ret
 }
 
-func (ec *executionContext) marshalNOrder2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐOrder(ctx context.Context, sel ast.SelectionSet, v *model.Order) graphql.Marshaler {
+func (ec *executionContext) marshalNOrder2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋordersᚐOrder(ctx context.Context, sel ast.SelectionSet, v *orders.Order) graphql.Marshaler {
 	if v == nil {
 		graphql.AddInvalidNullError(ctx, "Order!")
 		return graphql.Null
@@ -2716,21 +2737,21 @@ func (ec *executionContext) marshalNOrder2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgo
 	return ec._Order(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNOrderStatus2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐOrderStatus(ctx context.Context, v any) (model.OrderStatus, error) {
-	var res model.OrderStatus
+func (ec *executionContext) unmarshalNOrderStatus2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋordersᚐStatus(ctx context.Context, v any) (orders.Status, error) {
+	var res orders.Status
 	err := res.UnmarshalGQL(v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNOrderStatus2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐOrderStatus(ctx context.Context, sel ast.SelectionSet, v model.OrderStatus) graphql.Marshaler {
+func (ec *executionContext) marshalNOrderStatus2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋordersᚐStatus(ctx context.Context, sel ast.SelectionSet, v orders.Status) graphql.Marshaler {
 	return v
 }
 
-func (ec *executionContext) marshalNProduct2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐProductᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.Product) graphql.Marshaler {
+func (ec *executionContext) marshalNProduct2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋproductsᚐProductᚄ(ctx context.Context, sel ast.SelectionSet, v []*products.Product) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 1000, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNProduct2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐProduct(ctx, sel, v[i])
+		return ec.marshalNProduct2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋproductsᚐProduct(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -2742,7 +2763,7 @@ func (ec *executionContext) marshalNProduct2ᚕᚖgithubᚗcomᚋkrunalchavhan26
 	return ret
 }
 
-func (ec *executionContext) marshalNProduct2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐProduct(ctx context.Context, sel ast.SelectionSet, v *model.Product) graphql.Marshaler {
+func (ec *executionContext) marshalNProduct2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋproductsᚐProduct(ctx context.Context, sel ast.SelectionSet, v *products.Product) graphql.Marshaler {
 	if v == nil {
 		graphql.AddInvalidNullError(ctx, "Product!")
 		return graphql.Null
@@ -2750,31 +2771,31 @@ func (ec *executionContext) marshalNProduct2ᚖgithubᚗcomᚋkrunalchavhan26ᚋ
 	return ec._Product(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNUpdateCategoryInput2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐUpdateCategoryInput(ctx context.Context, v any) (model.UpdateCategoryInput, error) {
+func (ec *executionContext) unmarshalNUpdateCategoryInput2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋcategoriesᚐUpdateCategoryInput(ctx context.Context, v any) (categories.UpdateCategoryInput, error) {
 	res, err := ec.unmarshalInputUpdateCategoryInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNUpdateOrderInput2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐUpdateOrderInput(ctx context.Context, v any) (model.UpdateOrderInput, error) {
+func (ec *executionContext) unmarshalNUpdateOrderInput2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋordersᚐUpdateOrderInput(ctx context.Context, v any) (orders.UpdateOrderInput, error) {
 	res, err := ec.unmarshalInputUpdateOrderInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNUpdateProductInput2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐUpdateProductInput(ctx context.Context, v any) (model.UpdateProductInput, error) {
+func (ec *executionContext) unmarshalNUpdateProductInput2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋproductsᚐUpdateProductInput(ctx context.Context, v any) (products.UpdateProductInput, error) {
 	res, err := ec.unmarshalInputUpdateProductInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNUpdateUserInput2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐUpdateUserInput(ctx context.Context, v any) (model.UpdateUserInput, error) {
+func (ec *executionContext) unmarshalNUpdateUserInput2githubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋusersᚐUpdateUserInput(ctx context.Context, v any) (users.UpdateUserInput, error) {
 	res, err := ec.unmarshalInputUpdateUserInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNUser2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐUserᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.User) graphql.Marshaler {
+func (ec *executionContext) marshalNUser2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋusersᚐUserᚄ(ctx context.Context, sel ast.SelectionSet, v []*users.User) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 1000, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNUser2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐUser(ctx, sel, v[i])
+		return ec.marshalNUser2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋusersᚐUser(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -2786,7 +2807,7 @@ func (ec *executionContext) marshalNUser2ᚕᚖgithubᚗcomᚋkrunalchavhan26ᚋ
 	return ret
 }
 
-func (ec *executionContext) marshalNUser2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐUser(ctx context.Context, sel ast.SelectionSet, v *model.User) graphql.Marshaler {
+func (ec *executionContext) marshalNUser2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋusersᚐUser(ctx context.Context, sel ast.SelectionSet, v *users.User) graphql.Marshaler {
 	if v == nil {
 		graphql.AddInvalidNullError(ctx, "User!")
 		return graphql.Null
@@ -2794,16 +2815,16 @@ func (ec *executionContext) marshalNUser2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgo�
 	return ec._User(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalOOrderStatus2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐOrderStatus(ctx context.Context, v any) (*model.OrderStatus, error) {
+func (ec *executionContext) unmarshalOOrderStatus2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋordersᚐStatus(ctx context.Context, v any) (*orders.Status, error) {
 	if v == nil {
 		return nil, nil
 	}
-	var res = new(model.OrderStatus)
+	var res = new(orders.Status)
 	err := res.UnmarshalGQL(v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalOOrderStatus2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋgraphᚋmodelᚐOrderStatus(ctx context.Context, sel ast.SelectionSet, v *model.OrderStatus) graphql.Marshaler {
+func (ec *executionContext) marshalOOrderStatus2ᚖgithubᚗcomᚋkrunalchavhan26ᚋgoᚑgraphqlserverᚑmongodbᚋinternalᚋordersᚐStatus(ctx context.Context, sel ast.SelectionSet, v *orders.Status) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}

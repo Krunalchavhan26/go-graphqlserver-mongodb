@@ -9,17 +9,25 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/categories"
 	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/graph/generated"
-	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/graph/model"
+	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/orders"
+	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/products"
+	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/users"
 )
 
+// Products is the resolver for the products field.
+func (r *categoryResolver) Products(ctx context.Context, obj *categories.Category) ([]*products.Product, error) {
+	panic(fmt.Errorf("not implemented: Products - products"))
+}
+
 // CreateUser is the resolver for the createUser field.
-func (r *mutationResolver) CreateUser(ctx context.Context, name string, email string) (*model.User, error) {
+func (r *mutationResolver) CreateUser(ctx context.Context, name string, email string) (*users.User, error) {
 	panic(fmt.Errorf("not implemented: CreateUser - createUser"))
 }
 
 // UpdateUser is the resolver for the updateUser field.
-func (r *mutationResolver) UpdateUser(ctx context.Context, id string, input model.UpdateUserInput) (*model.User, error) {
+func (r *mutationResolver) UpdateUser(ctx context.Context, id string, input users.UpdateUserInput) (*users.User, error) {
 	panic(fmt.Errorf("not implemented: UpdateUser - updateUser"))
 }
 
@@ -29,12 +37,12 @@ func (r *mutationResolver) DeleteUser(ctx context.Context, id string) (bool, err
 }
 
 // CreateProduct is the resolver for the createProduct field.
-func (r *mutationResolver) CreateProduct(ctx context.Context, name string, price float64, categoryID string, stock int) (*model.Product, error) {
+func (r *mutationResolver) CreateProduct(ctx context.Context, name string, price float64, categoryID string, stock int) (*products.Product, error) {
 	panic(fmt.Errorf("not implemented: CreateProduct - createProduct"))
 }
 
 // UpdateProduct is the resolver for the updateProduct field.
-func (r *mutationResolver) UpdateProduct(ctx context.Context, id string, input model.UpdateProductInput) (*model.Product, error) {
+func (r *mutationResolver) UpdateProduct(ctx context.Context, id string, input products.UpdateProductInput) (*products.Product, error) {
 	panic(fmt.Errorf("not implemented: UpdateProduct - updateProduct"))
 }
 
@@ -44,12 +52,12 @@ func (r *mutationResolver) DeleteProduct(ctx context.Context, id string) (bool, 
 }
 
 // CreateCategory is the resolver for the createCategory field.
-func (r *mutationResolver) CreateCategory(ctx context.Context, name string, description string) (*model.Category, error) {
+func (r *mutationResolver) CreateCategory(ctx context.Context, name string, description string) (*categories.Category, error) {
 	panic(fmt.Errorf("not implemented: CreateCategory - createCategory"))
 }
 
 // UpdateCategory is the resolver for the updateCategory field.
-func (r *mutationResolver) UpdateCategory(ctx context.Context, id string, input model.UpdateCategoryInput) (*model.Category, error) {
+func (r *mutationResolver) UpdateCategory(ctx context.Context, id string, input categories.UpdateCategoryInput) (*categories.Category, error) {
 	panic(fmt.Errorf("not implemented: UpdateCategory - updateCategory"))
 }
 
@@ -59,12 +67,12 @@ func (r *mutationResolver) DeleteCategory(ctx context.Context, id string) (bool,
 }
 
 // CreateOrder is the resolver for the createOrder field.
-func (r *mutationResolver) CreateOrder(ctx context.Context, userID string, productIds []string) (*model.Order, error) {
+func (r *mutationResolver) CreateOrder(ctx context.Context, userID string, productIds []string) (*orders.Order, error) {
 	panic(fmt.Errorf("not implemented: CreateOrder - createOrder"))
 }
 
 // UpdateOrder is the resolver for the updateOrder field.
-func (r *mutationResolver) UpdateOrder(ctx context.Context, id string, input model.UpdateOrderInput) (*model.Order, error) {
+func (r *mutationResolver) UpdateOrder(ctx context.Context, id string, input orders.UpdateOrderInput) (*orders.Order, error) {
 	panic(fmt.Errorf("not implemented: UpdateOrder - updateOrder"))
 }
 
@@ -73,68 +81,104 @@ func (r *mutationResolver) DeleteOrder(ctx context.Context, id string) (bool, er
 	panic(fmt.Errorf("not implemented: DeleteOrder - deleteOrder"))
 }
 
-// Users is the resolver for the users field.
-func (r *queryResolver) Users(ctx context.Context) ([]*model.User, error) {
-	panic(fmt.Errorf("not implemented: Users - users"))
-}
-
 // User is the resolver for the user field.
-func (r *queryResolver) User(ctx context.Context, id string) (*model.User, error) {
+func (r *orderResolver) User(ctx context.Context, obj *orders.Order) (*users.User, error) {
 	panic(fmt.Errorf("not implemented: User - user"))
 }
 
 // Products is the resolver for the products field.
-func (r *queryResolver) Products(ctx context.Context) ([]*model.Product, error) {
+func (r *orderResolver) Products(ctx context.Context, obj *orders.Order) ([]*products.Product, error) {
+	panic(fmt.Errorf("not implemented: Products - products"))
+}
+
+// Category is the resolver for the category field.
+func (r *productResolver) Category(ctx context.Context, obj *products.Product) (*categories.Category, error) {
+	panic(fmt.Errorf("not implemented: Category - category"))
+}
+
+// Users is the resolver for the users field.
+func (r *queryResolver) Users(ctx context.Context) ([]*users.User, error) {
+	panic(fmt.Errorf("not implemented: Users - users"))
+}
+
+// User is the resolver for the user field.
+func (r *queryResolver) User(ctx context.Context, id string) (*users.User, error) {
+	panic(fmt.Errorf("not implemented: User - user"))
+}
+
+// Products is the resolver for the products field.
+func (r *queryResolver) Products(ctx context.Context) ([]*products.Product, error) {
 	panic(fmt.Errorf("not implemented: Products - products"))
 }
 
 // Product is the resolver for the product field.
-func (r *queryResolver) Product(ctx context.Context, id string) (*model.Product, error) {
+func (r *queryResolver) Product(ctx context.Context, id string) (*products.Product, error) {
 	panic(fmt.Errorf("not implemented: Product - product"))
 }
 
 // ProductsByCategory is the resolver for the productsByCategory field.
-func (r *queryResolver) ProductsByCategory(ctx context.Context, categoryID string) ([]*model.Product, error) {
+func (r *queryResolver) ProductsByCategory(ctx context.Context, categoryID string) ([]*products.Product, error) {
 	panic(fmt.Errorf("not implemented: ProductsByCategory - productsByCategory"))
 }
 
 // ProductsByIds is the resolver for the productsByIds field.
-func (r *queryResolver) ProductsByIds(ctx context.Context, ids []string) ([]*model.Product, error) {
+func (r *queryResolver) ProductsByIds(ctx context.Context, ids []string) ([]*products.Product, error) {
 	panic(fmt.Errorf("not implemented: ProductsByIds - productsByIds"))
 }
 
 // Categories is the resolver for the categories field.
-func (r *queryResolver) Categories(ctx context.Context) ([]*model.Category, error) {
+func (r *queryResolver) Categories(ctx context.Context) ([]*categories.Category, error) {
 	panic(fmt.Errorf("not implemented: Categories - categories"))
 }
 
 // Category is the resolver for the category field.
-func (r *queryResolver) Category(ctx context.Context, id string) (*model.Category, error) {
+func (r *queryResolver) Category(ctx context.Context, id string) (*categories.Category, error) {
 	panic(fmt.Errorf("not implemented: Category - category"))
 }
 
 // Orders is the resolver for the orders field.
-func (r *queryResolver) Orders(ctx context.Context) ([]*model.Order, error) {
+func (r *queryResolver) Orders(ctx context.Context) ([]*orders.Order, error) {
 	panic(fmt.Errorf("not implemented: Orders - orders"))
 }
 
 // Order is the resolver for the order field.
-func (r *queryResolver) Order(ctx context.Context, id string) (*model.Order, error) {
+func (r *queryResolver) Order(ctx context.Context, id string) (*orders.Order, error) {
 	panic(fmt.Errorf("not implemented: Order - order"))
 }
 
 // OrdersByUser is the resolver for the ordersByUser field.
-func (r *queryResolver) OrdersByUser(ctx context.Context, userID string) ([]*model.Order, error) {
+func (r *queryResolver) OrdersByUser(ctx context.Context, userID string) ([]*orders.Order, error) {
 	panic(fmt.Errorf("not implemented: OrdersByUser - ordersByUser"))
 }
+
+// Orders is the resolver for the orders field.
+func (r *userResolver) Orders(ctx context.Context, obj *users.User) ([]*orders.Order, error) {
+	panic(fmt.Errorf("not implemented: Orders - orders"))
+}
+
+// Category returns generated.CategoryResolver implementation.
+func (r *Resolver) Category() generated.CategoryResolver { return &categoryResolver{r} }
 
 // Mutation returns generated.MutationResolver implementation.
 func (r *Resolver) Mutation() generated.MutationResolver { return &mutationResolver{r} }
 
+// Order returns generated.OrderResolver implementation.
+func (r *Resolver) Order() generated.OrderResolver { return &orderResolver{r} }
+
+// Product returns generated.ProductResolver implementation.
+func (r *Resolver) Product() generated.ProductResolver { return &productResolver{r} }
+
 // Query returns generated.QueryResolver implementation.
 func (r *Resolver) Query() generated.QueryResolver { return &queryResolver{r} }
 
+// User returns generated.UserResolver implementation.
+func (r *Resolver) User() generated.UserResolver { return &userResolver{r} }
+
 type (
+	categoryResolver struct{ *Resolver }
 	mutationResolver struct{ *Resolver }
+	orderResolver    struct{ *Resolver }
+	productResolver  struct{ *Resolver }
 	queryResolver    struct{ *Resolver }
+	userResolver     struct{ *Resolver }
 )

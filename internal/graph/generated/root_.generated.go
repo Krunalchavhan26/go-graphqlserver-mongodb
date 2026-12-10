@@ -9,7 +9,10 @@ import (
 	"sync/atomic"
 
 	"github.com/99designs/gqlgen/graphql"
-	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/graph/model"
+	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/categories"
+	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/orders"
+	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/products"
+	"github.com/krunalchavhan26/go-graphqlserver-mongodb/internal/users"
 	gqlparser "github.com/vektah/gqlparser/v2"
 	"github.com/vektah/gqlparser/v2/ast"
 )
@@ -22,8 +25,12 @@ func NewExecutableSchema(cfg Config) graphql.ExecutableSchema {
 type Config = graphql.Config[ResolverRoot, DirectiveRoot, ComplexityRoot]
 
 type ResolverRoot interface {
+	Category() CategoryResolver
 	Mutation() MutationResolver
+	Order() OrderResolver
+	Product() ProductResolver
 	Query() QueryResolver
+	User() UserResolver
 }
 
 type DirectiveRoot struct {
@@ -46,10 +53,10 @@ type ComplexityRoot struct {
 		DeleteOrder    func(childComplexity int, id string) int
 		DeleteProduct  func(childComplexity int, id string) int
 		DeleteUser     func(childComplexity int, id string) int
-		UpdateCategory func(childComplexity int, id string, input model.UpdateCategoryInput) int
-		UpdateOrder    func(childComplexity int, id string, input model.UpdateOrderInput) int
-		UpdateProduct  func(childComplexity int, id string, input model.UpdateProductInput) int
-		UpdateUser     func(childComplexity int, id string, input model.UpdateUserInput) int
+		UpdateCategory func(childComplexity int, id string, input categories.UpdateCategoryInput) int
+		UpdateOrder    func(childComplexity int, id string, input orders.UpdateOrderInput) int
+		UpdateProduct  func(childComplexity int, id string, input products.UpdateProductInput) int
+		UpdateUser     func(childComplexity int, id string, input users.UpdateUserInput) int
 	}
 
 	Order struct {
@@ -230,7 +237,7 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 			return 0, false
 		}
 
-		return e.ComplexityRoot.Mutation.UpdateCategory(childComplexity, args["id"].(string), args["input"].(model.UpdateCategoryInput)), true
+		return e.ComplexityRoot.Mutation.UpdateCategory(childComplexity, args["id"].(string), args["input"].(categories.UpdateCategoryInput)), true
 	case "Mutation.updateOrder":
 		if e.ComplexityRoot.Mutation.UpdateOrder == nil {
 			break
@@ -241,7 +248,7 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 			return 0, false
 		}
 
-		return e.ComplexityRoot.Mutation.UpdateOrder(childComplexity, args["id"].(string), args["input"].(model.UpdateOrderInput)), true
+		return e.ComplexityRoot.Mutation.UpdateOrder(childComplexity, args["id"].(string), args["input"].(orders.UpdateOrderInput)), true
 	case "Mutation.updateProduct":
 		if e.ComplexityRoot.Mutation.UpdateProduct == nil {
 			break
@@ -252,7 +259,7 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 			return 0, false
 		}
 
-		return e.ComplexityRoot.Mutation.UpdateProduct(childComplexity, args["id"].(string), args["input"].(model.UpdateProductInput)), true
+		return e.ComplexityRoot.Mutation.UpdateProduct(childComplexity, args["id"].(string), args["input"].(products.UpdateProductInput)), true
 	case "Mutation.updateUser":
 		if e.ComplexityRoot.Mutation.UpdateUser == nil {
 			break
@@ -263,7 +270,7 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 			return 0, false
 		}
 
-		return e.ComplexityRoot.Mutation.UpdateUser(childComplexity, args["id"].(string), args["input"].(model.UpdateUserInput)), true
+		return e.ComplexityRoot.Mutation.UpdateUser(childComplexity, args["id"].(string), args["input"].(users.UpdateUserInput)), true
 
 	case "Order.createdAt":
 		if e.ComplexityRoot.Order.CreatedAt == nil {
